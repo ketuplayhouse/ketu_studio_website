@@ -81,9 +81,11 @@ export const games: Game[] = [
     },
     image: {
       src: '/img/eb.webp', width: 1200, height: 896,
-      alt: { es: 'Arte provisional de EGO BALL', en: 'EGO BALL placeholder art' },
+      alt: {
+        es: 'EGO BALL: un personaje con sudadera negra se agacha con dos espadas azules entre llamas',
+        en: 'EGO BALL: a character in a black hoodie crouches with two blue swords among flames',
+      },
     },
-    placeholder: true,
     actions: [
       { kind: 'link', href: links.discord, primary: true, label: { es: 'Seguir el desarrollo', en: 'Follow development' } },
     ],

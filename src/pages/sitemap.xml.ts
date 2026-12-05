@@ -5,8 +5,8 @@ import { langs, localePath } from '../lib/i18n';
 const pages = [
   { path: '/', lastmod: '2026-12-05' },
   { path: '/about.html', lastmod: '2026-12-05' },
-  { path: '/privacy-policy.html', lastmod: '2026-10-21' },
-  { path: '/terms-of-service.html', lastmod: '2026-10-21' },
+  { path: '/privacy-policy.html', lastmod: '2026-12-05' },
+  { path: '/terms-of-service.html', lastmod: '2026-12-05' },
 ];
 
 export const GET: APIRoute = ({ site }) => {
