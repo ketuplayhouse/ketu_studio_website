@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="es" title="Game over · KeTu Playhouse" description="Esta página no existe." noindex bare>
+  <main class="over" id="content" slot="stage" data-over>
+    <div>
+      <h1>Game over</h1>
+      <p><span data-en="This page doesn't exist. Continue?">Esta página no existe. ¿Continuar?</span> <span id="count" aria-hidden="true">10</span></p>
+      <a class="btn" href="/" id="cont" data-en="Continue">Continuar</a>
+    </div>
+  </main>
+</Base>
