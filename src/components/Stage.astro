@@ -1,0 +1,88 @@
+---
+import { ui, type Lang } from '../lib/i18n';
+import { games } from '../lib/games';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const n = games.length;
+
+/** Same maths as the client layout(), so the first paint is already right. */
+function pos(j: number) {
+  let o = ((j % n) + n) % n;
+  if (o > n / 2) o -= n;
+  const a = Math.abs(o);
+  return {
+    style: `--o:${o};--s:${a === 0 ? 1 : a === 1 ? 0.64 : 0.5};--z:${10 - a};--a:${a > 1 ? 0 : 1};--dim:${a === 0 ? 0 : 0.58}`,
+    on: a === 0,
+  };
+}
+const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9.1-.9.6z';
+---
+<main class="stage" id="games" aria-labelledby="t-games" style={`--g:${games[0].color}`}>
+  <div class="stage-head">
+    <h1 id="t-games">{t.pick}</h1>
+    <p>{t.pickSub}</p>
+  </div>
+
+  <div class="flow" id="flow" tabindex="0" role="region" aria-roledescription={lang === 'es' ? 'carrusel' : 'carousel'} aria-label={t.carousel}>
+    <div class="bloom" aria-hidden="true"></div>
+    {games.map((g, j) => {
+      const p = pos(j);
+      return (
+        <figure class:list={['gc', { on: p.on }]} data-g={g.color} style={p.style} aria-hidden={p.on ? 'false' : 'true'}>
+          {g.image
+            ? <img src={g.image.src} alt={g.image.alt[lang]} width={g.image.width} height={g.image.height} draggable="false" loading={j === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={j === 0 ? 'high' : undefined} />
+            : <div class="secret"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg></div>}
+          {g.placeholder && <span class="note">{t.placeholderArt}</span>}
+          <span class="lite"></span>
+          <figcaption><span class="chip">{g.status[lang]}</span><h2>{g.title[lang]}</h2></figcaption>
+        </figure>
+      );
+    })}
+    <button class="btn side-nav prev" type="button" id="prev" aria-label={t.prev}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="btn side-nav next" type="button" id="next" aria-label={t.next}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div class="info">
+    <div class="stars" id="stars" role="group" aria-label={t.choose}>
+      {games.map((g, j) => (
+        <button type="button" aria-label={g.image ? g.title[lang] : `${g.title[lang]}, ${g.status[lang].toLowerCase()}`} aria-current={j === 0 ? 'true' : 'false'}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg></button>
+      ))}
+    </div>
+    <div class="stack descs" aria-live="polite">
+      {games.map((g, j) => <div class:list={['gi', { cur: j === 0 }]}><p>{g.summary[lang]}</p></div>)}
+    </div>
+    <div class="stack acts">
+      {games.map((g, j) => (
+        <div class:list={['ga', { cur: j === 0 }]}>
+          {g.actions.map((a) => {
+            const cls = ['btn', { go: a.primary }];
+            if (a.kind === 'trailer') {
+              return (
+                <button class:list={cls} type="button" data-trailer={g.id} aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg>
+                  <span>{a.label[lang]}</span>
+                </button>
+              );
+            }
+            if (a.kind === 'anchor') return <a class:list={cls} href={a.href} data-go>{a.label[lang]}</a>;
+            return (
+              <a class:list={cls} href={a.href} target="_blank" rel="noopener">
+                {a.kind === 'store' && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={play}/></svg>}
+                <span>{a.label[lang]}</span>
+              </a>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</main>
+
+{games.filter((g) => g.trailer).map((g) => (
+  <dialog class="trailer" id={`trailer-${g.id}`} aria-label={`${t.trailerOf} ${g.title[lang]}`}>
+    <video controls preload="none" poster={g.trailer!.poster} playsinline><source src={g.trailer!.src} type="video/mp4" /></video>
+    <form method="dialog"><span>{g.title[lang]}</span><button class="btn" value="x">{t.close}</button></form>
+  </dialog>
+))}

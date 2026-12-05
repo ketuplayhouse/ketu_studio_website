@@ -1,0 +1,37 @@
+# KeTu Playhouse
+
+> KeTu Playhouse es un estudio independiente de juegos para móvil. Cada juego tiene su propio mundo; el sitio web es el menú que los reúne.
+> KeTu Playhouse is an independent mobile game studio. Each game has its own world; the website is the menu that brings them together.
+
+## Juegos / Games
+
+- **Keyboard Escape: Speed Up** (Android, Google Play, disponible / out now):
+  - ES: Cada segundo corres más rápido. Escapa del teclado gigante antes de que te gane.
+  - EN: Every second you run faster. Escape the giant keyboard before it beats you.
+  - Google Play: https://play.google.com/store/apps/details?id=com.ketuplayhouse.keyboardescape
+  - Trailer: https://www.youtube.com/watch?v=5XQYpU8MBPI
+
+- **Bedtime Stories: Don't Splash** (Android, próximamente / coming soon, 13+):
+  - ES: Si salpicas, algo en el agua te oye. Cruza 10 puertas sin hacer ruido.
+  - EN: If you splash, something in the water hears you. Cross 10 doors without making a sound.
+
+- **EGO BALL** (en desarrollo / in development):
+  - ES: Una arena multijugador: devuelve la bola con espadas coleccionables.
+  - EN: A multiplayer arena: send the ball back with collectible swords.
+
+## Páginas / Pages
+
+- [Inicio / Home (ES)](https://ketuplayhouse.com/) · [Home (EN)](https://ketuplayhouse.com/en/)
+- [Sobre el estudio / About](https://ketuplayhouse.com/about.html) · [EN](https://ketuplayhouse.com/en/about.html)
+- [Política de privacidad / Privacy policy](https://ketuplayhouse.com/privacy-policy.html) · [EN](https://ketuplayhouse.com/en/privacy-policy.html)
+- [Términos de uso / Terms of service](https://ketuplayhouse.com/terms-of-service.html) · [EN](https://ketuplayhouse.com/en/terms-of-service.html)
+
+## Comunidad y contacto / Community and contact
+
+- Discord: https://discord.gg/FvvgfS37GY
+- YouTube: https://youtube.com/@ketuplayhouse
+- TikTok: https://tiktok.com/@ketuplayhouse
+- Instagram: https://instagram.com/ketuplayhouse
+- Soporte a jugadores y temas legales / Player support and legal: support@ketuplayhouse.com
+- Comunidad / Community: toyzbox@ketuplayhouse.com
+- Negocios / Business: bizdev@ketuplayhouse.com

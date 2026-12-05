@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, localePath, type Lang } from '../lib/i18n';
+import { games } from '../lib/games';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const listed = games.filter((g) => g.image);
+---
+<Base
+  lang={lang}
+  title={`${t.aboutTitle} · KeTu Playhouse`}
+  description={es
+    ? 'KeTu Playhouse es un estudio independiente de juegos para móvil. Conoce nuestros juegos y cómo contactarnos.'
+    : 'KeTu Playhouse is an independent mobile game studio. Meet our games and find out how to reach us.'}
+  path="/about.html"
+  current="about"
+>
+  <main class="doc" id="content" slot="stage">
+    <article>
+      <a class="back" href={localePath(lang, '/')}><span aria-hidden="true">←</span> {t.back}</a>
+      <h1>{t.aboutTitle}</h1>
+      <p class="meta">{es ? 'Estudio independiente de juegos para móvil' : 'Independent mobile game studio'}</p>
+      <p>{t.studioP1}</p>
+      <p>{es
+        ? 'Hacemos juegos que se entienden en segundos y cuesta soltar. Cada uno tiene su propio mundo y su propio tono: unos van a toda velocidad y otros se juegan conteniendo la respiración.'
+        : 'We make games you understand in seconds and find hard to put down. Each one has its own world and its own tone: some run at full speed, others are played holding your breath.'}</p>
+
+      <h2>{es ? 'Nuestros juegos' : 'Our games'}</h2>
+      <ul class="games">
+        {listed.map((g) => (
+          <li><span class="chip">{g.status[lang]}</span><b>{g.title[lang]}</b><span>{g.summary[lang]}</span></li>
+        ))}
+      </ul>
+
+      <h2>{t.contact}</h2>
+      <p>{es
+        ? 'Si encontraste un error, tienes una duda o quieres proponernos algo, escríbenos al correo que mejor encaje:'
+        : 'If you found a bug, have a question or want to propose something, write to the address that fits best:'}</p>
+      <div class="card">
+        <dl class="mail">
+          {t.mail.map(([label, address]) => (
+            <div><dt>{label}</dt><dd><a href={`mailto:${address}`}>{address}</a></dd></div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  </main>
+</Base>
