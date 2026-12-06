@@ -19,7 +19,8 @@ export interface Game {
   image?: { src: string; alt: T; width: number; height: number };
   /** Set while the art is not a real capture of the game. */
   placeholder?: boolean;
-  trailer?: { src: string; poster: string };
+  /** YouTube video ID: the trailer plays in an embed (youtube-nocookie) loaded only when opened. */
+  trailer?: { youtube: string; poster: string };
   actions: GameAction[];
 }
 
@@ -44,7 +45,7 @@ export const games: Game[] = [
         en: 'Keyboard Escape: the character runs across a giant colourful keyboard',
       },
     },
-    trailer: { src: '/img/ke-trailer.mp4', poster: '/img/ke-poster.webp' },
+    trailer: { youtube: '5XQYpU8MBPI', poster: '/img/ke-poster.webp' },
     actions: [
       { kind: 'store', href: links.keyboardEscape, primary: true, label: { es: 'Ver en Google Play', en: 'Get it on Google Play' } },
       { kind: 'trailer', label: { es: 'Ver tráiler', en: 'Watch trailer' } },

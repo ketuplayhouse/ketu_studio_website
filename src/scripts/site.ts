@@ -184,6 +184,8 @@ if (flow && stage) {
     }
     seen.add(i0);
     if (seen.size === n) unlock('all');
+    // remember the game for this tab: a reload, or Android restoring a closed tab, keeps it
+    try { sessionStorage.setItem('ketu-game', String(i0)); } catch { /* private mode */ }
   };
 
   cards.forEach((c, j) => c.addEventListener('click', () => { if (j !== i0) show(j); }));
@@ -203,16 +205,31 @@ if (flow && stage) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i0 + (dx < 0 ? 1 : -1));
   });
   flow.addEventListener('pointercancel', () => { px = null; });
-  show(0, true);
+  let saved = 0;
+  try { saved = Number(sessionStorage.getItem('ketu-game')) || 0; } catch { /* private mode */ }
+  show(Number.isInteger(saved) && saved >= 0 && saved < n ? saved : 0, true);
 }
 
 /* ---------- trailers ---------- */
-$$<HTMLButtonElement>('[data-trailer]').forEach((b) => {
+/* The YouTube player is created only when the dialog opens and removed when it closes,
+   so the page loads nothing from YouTube until someone asks for the trailer. */
+$$<HTMLAnchorElement>('a[data-trailer]').forEach((b) => {
   const dlg = document.getElementById(`trailer-${b.dataset.trailer}`) as HTMLDialogElement | null;
-  const vid = dlg?.querySelector('video');
-  if (!dlg || !vid || typeof dlg.showModal !== 'function') return;
-  b.addEventListener('click', () => { dlg.showModal(); pop(); vid.play().catch(() => {}); });
-  dlg.addEventListener('close', () => vid.pause());
+  const box = dlg?.querySelector<HTMLElement>('.yt');
+  if (!dlg || !box || typeof dlg.showModal !== 'function') return; // no dialog support: the link opens YouTube
+  b.addEventListener('click', (e) => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title = box.dataset.title ?? 'Trailer';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(f);
+    dlg.showModal();
+    pop();
+  });
+  dlg.addEventListener('close', () => box.replaceChildren());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 });
 
