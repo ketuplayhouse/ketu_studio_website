@@ -60,10 +60,10 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
             const cls = ['btn', { go: a.primary }];
             if (a.kind === 'trailer') {
               return (
-                <button class:list={cls} type="button" data-trailer={g.id} aria-haspopup="dialog">
+                <a class:list={cls} href={`https://www.youtube.com/watch?v=${g.trailer!.youtube}`} target="_blank" rel="noopener" data-trailer={g.id} aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg>
                   <span>{a.label[lang]}</span>
-                </button>
+                </a>
               );
             }
             if (a.kind === 'anchor') return <a class:list={cls} href={a.href} data-go>{a.label[lang]}</a>;
@@ -82,7 +82,7 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
 
 {games.filter((g) => g.trailer).map((g) => (
   <dialog class="trailer" id={`trailer-${g.id}`} aria-label={`${t.trailerOf} ${g.title[lang]}`}>
-    <video controls preload="none" poster={g.trailer!.poster} playsinline><source src={g.trailer!.src} type="video/mp4" /></video>
-    <form method="dialog"><span>{g.title[lang]}</span><button class="btn" value="x">{t.close}</button></form>
+    <div class="yt" data-yt={g.trailer!.youtube} data-title={`${t.trailerOf} ${g.title[lang]}`} style={`background-image:url(${g.trailer!.poster})`}></div>
+    <form method="dialog"><a href={`https://www.youtube.com/watch?v=${g.trailer!.youtube}`} target="_blank" rel="noopener">{lang === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}</a><button class="btn" value="x">{t.close}</button></form>
   </dialog>
 ))}
