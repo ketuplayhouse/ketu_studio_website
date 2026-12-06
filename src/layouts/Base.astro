@@ -92,10 +92,26 @@ const ogImage = abs('/img/og.png');
       {sections.map(([id, label], k) => (
         <li><a href={`${homeHref}#${id}`} data-go aria-current={home && k === 0 ? 'true' : undefined}>{label}</a></li>
       ))}
-      <li><button type="button" id="openOpts" aria-haspopup="dialog">{t.menu.options}</button></li>
     </ul>
   </nav>
-  {home && <small>{t.hint}</small>}
+  <div class="foot">
+    {home && <small>{t.hint}</small>}
+    <div class="tools">
+      <nav class="lang" aria-label={t.language}>
+        {(['es', 'en'] as const).map((l) => {
+          const flag = l === 'es'
+            ? <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg>
+            : <svg viewBox="0 0 19 13" aria-hidden="true"><rect width="19" height="13" fill="#b22234"/><path d="M0 1.5h19M0 3.5h19M0 5.5h19M0 7.5h19M0 9.5h19M0 11.5h19" stroke="#fff"/><rect width="7.6" height="7" fill="#3c3b6e"/></svg>;
+          return l === lang
+            ? <span aria-current="true" lang={l}>{flag}{l.toUpperCase()}</span>
+            : <a href={twin} hreflang={l} lang={l} data-lang-link aria-label={l === 'en' ? 'English' : 'Español'}>{flag}{l.toUpperCase()}</a>;
+        })}
+      </nav>
+      <button class="gear" type="button" id="openOpts" aria-haspopup="dialog" aria-label={t.menu.options} title={t.menu.options}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.7v1.9l2 1.7-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.7v-1.9l-2-1.7 1.7-2.9 2.5.9 1.6-.9z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
 <slot name="stage" />
 </div>
@@ -109,7 +125,6 @@ const ogImage = abs('/img/og.png');
       <a href={localePath(lang, '/about.html')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
       <a href={localePath(lang, '/privacy-policy.html')} aria-current={current === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
       <a href={localePath(lang, '/terms-of-service.html')} aria-current={current === 'terms' ? 'page' : undefined}>{t.terms}</a>
-      <a href={twin} hreflang={other} lang={other} data-lang-link>{other === 'en' ? 'English' : 'Español'}</a>
     </nav>
   </div>
 </footer>
