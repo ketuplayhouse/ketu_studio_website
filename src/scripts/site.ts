@@ -87,7 +87,10 @@ if (pending && toast) { store.set('toast', null); setTimeout(() => showToast(pen
 let anim = 0;
 function scrollToEl(el: Element) {
   cancelAnimationFrame(anim);
-  const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY), dy = y1 - y0;
+  // On tablets and phones the menu row stays stuck to the top: stop just below it.
+  const side = $('.side');
+  const bar = side && matchMedia('(max-width: 860px)').matches ? side.offsetHeight + (parseFloat(getComputedStyle(side).top) || 0) : 0;
+  const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - bar), dy = y1 - y0;
   if (reduced() || Math.abs(dy) < 2) { scrollTo(0, y1); return; }
   const dur = Math.min(520, 260 + Math.abs(dy) * 0.12), t0 = performance.now();
   const step = (now: number) => {
@@ -132,6 +135,11 @@ if (watched.length && 'IntersectionObserver' in window) {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+      // Narrow phones: the menu is a strip that scrolls sideways; keep the current section in view.
+      const cur = here(), strip = $('#menu');
+      if (strip && cur && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: cur.offsetLeft - 12, behavior: reduced() ? 'auto' : 'smooth' });
+      }
       if (!$('#menu:hover')) point(here());
     });
   }, { rootMargin: '-35% 0px -60% 0px' });
@@ -279,16 +287,21 @@ if (over) {
   const home = en ? '/en/' : '/';
   const cont = $<HTMLAnchorElement>('#cont');
   const count = $('#count');
+  const ask = $('#ask');
   if (cont) {
     cont.href = home;
     cont.focus();
     cont.addEventListener('click', () => unlock('over', true));
   }
+  // Like an arcade continue screen: count down, then offer to start again. It never leaves on its own.
   let k = 10;
   const timer = setInterval(() => {
     k--;
     if (count) count.textContent = String(k);
-    if (k <= 0) { clearInterval(timer); unlock('over', true); location.href = home; }
+    if (k > 0) return;
+    clearInterval(timer);
+    if (ask) ask.hidden = true;
+    if (cont) cont.textContent = (en ? cont.dataset.againEn : cont.dataset.again) ?? '';
   }, 1000);
 }
 
