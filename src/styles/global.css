@@ -56,15 +56,15 @@ h1,h2,h3,.menu a,.menu button{font-family:var(--title);font-weight:400;letter-sp
 .btn svg{width:18px;height:18px;flex:none}
 
 /* game select stage: always dark */
-.stage{position:relative;isolation:isolate;container-type:inline-size;padding:30px 0 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden;--bg:#17151c;--ink:#f4f2ee;--soft:#c9c4cf;--line:#2d2a33;--mix:18%;color:var(--ink);color-scheme:dark;background:var(--bg);background:color-mix(in oklab,var(--g) var(--mix),var(--bg));transition:background-color 200ms linear}
+.stage{position:relative;isolation:isolate;container-type:inline-size;padding:30px 0 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;--cw:min(66cqw,980px,calc((100svh - 330px)*16/9));--bg:#17151c;--ink:#f4f2ee;--soft:#c9c4cf;--line:#2d2a33;--mix:18%;color:var(--ink);color-scheme:dark;background:var(--bg);background:color-mix(in oklab,var(--g) var(--mix),var(--bg));transition:background-color 200ms linear}
 .stage::before{position:absolute;opacity:.05}
 .stage-head{padding:0 max(4vw,16px)}
-.stage-head h1{font-size:clamp(30px,3.4vw,44px)}
-.stage-head p{margin:6px 0 0;color:var(--soft)}
-.flow{position:relative;height:calc(min(40vw,860px)*9/16 + 48px);height:calc(min(56cqw,860px)*9/16 + 48px);touch-action:pan-y;outline:none;-webkit-user-select:none;user-select:none}
+.stage-head .pick{margin:0;font:400 clamp(30px,3.4vw,44px)/1.05 var(--title);letter-spacing:-.01em}
+.stage-head h1{margin:6px 0 0;font:400 16px/1.55 var(--text);letter-spacing:0;color:var(--soft)}
+.flow{position:relative;height:calc(min(40vw,860px)*9/16 + 48px);height:calc(var(--cw)*9/16 + 48px);touch-action:pan-y;outline:none;-webkit-user-select:none;user-select:none}
 .flow:focus-visible{box-shadow:inset 0 0 0 3px var(--pink)}
-.bloom{position:absolute;left:50%;top:50%;width:min(36vw,780px);width:min(50cqw,780px);aspect-ratio:16/9;transform:translate(-50%,-44%);background:var(--g);filter:blur(56px);opacity:.75;border-radius:48px;pointer-events:none;transition:background-color 200ms linear}
-.gc{position:absolute;top:50%;left:50%;width:min(40vw,860px);width:min(56cqw,860px);aspect-ratio:16/9;margin:0;border-radius:var(--r);border:2px solid var(--ink);overflow:hidden;background:#141218;cursor:pointer;transform:translate(-50%,-50%) translateX(calc(var(--o,0)*56%)) scale(var(--s,1));z-index:var(--z,1);opacity:var(--a,1);transition:transform 280ms cubic-bezier(.25,1.25,.4,1),opacity 200ms;-webkit-transform:translate(-50%,-50%) translateX(calc(var(--o,0)*56%)) scale(var(--s,1))}
+.bloom{position:absolute;left:50%;top:50%;width:min(36vw,780px);width:calc(var(--cw)*.9);aspect-ratio:16/9;transform:translate(-50%,-44%);background:var(--g);filter:blur(56px);opacity:.75;border-radius:48px;pointer-events:none;transition:background-color 200ms linear}
+.gc{position:absolute;top:50%;left:50%;width:min(40vw,860px);width:var(--cw);aspect-ratio:16/9;margin:0;border-radius:var(--r);border:2px solid var(--ink);overflow:hidden;background:#141218;cursor:pointer;transform:translate(-50%,-50%) translateX(calc(var(--o,0)*56%)) scale(var(--s,1));z-index:var(--z,1);opacity:var(--a,1);transition:transform 280ms cubic-bezier(.25,1.25,.4,1),opacity 200ms;-webkit-transform:translate(-50%,-50%) translateX(calc(var(--o,0)*56%)) scale(var(--s,1))}
 .gc img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .gc.on{cursor:default;box-shadow:0 18px 40px -18px rgb(0 0 0/.55)}
 .gc.on img{filter:saturate(1.22) contrast(1.07) brightness(1.04)}
@@ -197,23 +197,35 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media(max-width:860px){
-.wrap{grid-template-columns:minmax(0,1fr);min-height:0}
-.side{position:static;height:auto;max-height:none;padding:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));gap:12px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+/* logo and tools on top, menu below; once scrolled only the menu row stays stuck to the top */
+.wrap{display:contents}
+.side{--hd-pad:10px;--hd-row:48px;--hd-gap:6px;position:sticky;top:calc(-1*(var(--hd-pad) + var(--hd-row) + var(--hd-gap)));z-index:30;height:auto;max-height:none;padding:var(--hd-pad) 16px 0;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));gap:var(--hd-gap) 12px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:var(--hd-row) auto;align-items:center}
 .side{grid-template-areas:"logo tools" "nav nav"}
 .side>a:first-child{grid-area:logo}
 .side .mnav{grid-area:nav}
 .side .foot{grid-area:tools;margin:0;justify-self:end}
-.side .logo{max-width:92px}
+.side .logo{height:var(--hd-row);width:auto;max-width:none}
 .side small{display:none}
 .lang a,.lang span{min-height:36px;padding:0 9px}
 .gear{width:42px;height:42px}
-.menu{padding:0;display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:flex-start}
-.menu a,.menu button{font-size:17px;padding:10px 0}
+.menu{padding:0 20px 0 0;display:flex;gap:20px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(to left,transparent,#000 20px);mask:linear-gradient(to left,transparent,#000 20px)}
+.menu::-webkit-scrollbar{display:none}
+.menu li{flex:none}
+.menu a,.menu button{font-size:17px;padding:10px 0;white-space:nowrap}
+.band{scroll-margin-top:48px}
 .cursor{display:none}
 .two,.soc{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-.side .logo{max-width:80px}
+.side{--hd-row:42px;--hd-pad:8px}
+.menu{gap:18px}
+.menu a,.menu button{font-size:15px}
+.stage{padding:16px 0 22px;gap:10px}
+.stage-head .pick{font-size:26px}
+.stage-head h1{font-size:14px;margin-top:4px}
+.info{gap:8px}
+.stars{margin-top:-6px}
+.info p{font-size:15px;line-height:1.45}
 .tools{gap:8px}
 .lang a,.lang span{padding:0 7px;gap:5px;font-size:13px}
 .lang svg{width:17px;height:12px}
