@@ -7,7 +7,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const es = lang === 'es';
-const listed = games.filter((g) => g.image);
 ---
 <Base
   lang={lang}
@@ -30,7 +29,7 @@ const listed = games.filter((g) => g.image);
 
       <h2>{es ? 'Nuestros juegos' : 'Our games'}</h2>
       <ul class="games">
-        {listed.map((g) => (
+        {games.map((g) => (
           <li><span class="chip">{g.status[lang]}</span><b>{g.title[lang]}</b><span>{g.summary[lang]}</span></li>
         ))}
       </ul>

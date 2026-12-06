@@ -77,8 +77,6 @@ h1,h2,h3,.menu a,.menu button{font-family:var(--title);font-weight:400;letter-sp
 .gc figcaption h2{font-size:clamp(20px,2.8vw,36px);font-size:clamp(20px,2.8cqw,36px);text-wrap:balance}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:var(--r);background:#f4f2ee;color:#141218;margin-bottom:8px}
 .note{position:absolute;right:12px;top:12px;background:#141218;color:#f4f2ee;font-size:13px;padding:6px 10px;border-radius:10px;max-width:calc(100% - 24px);z-index:1}
-.secret{display:grid;place-items:center;height:100%;color:#f4f2ee;text-align:center;align-content:center;gap:10px;padding-bottom:40px}
-.secret svg{width:84px;height:84px;color:var(--pink)}
 .side-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:56px;padding:0}
 .side-nav.prev{left:max(2vw,12px);left:max(2cqw,12px)}
 .side-nav.next{right:max(2vw,12px);right:max(2cqw,12px)}

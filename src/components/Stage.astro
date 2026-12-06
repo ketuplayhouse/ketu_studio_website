@@ -31,9 +31,7 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
       const p = pos(j);
       return (
         <figure class:list={['gc', { on: p.on }]} data-g={g.color} style={p.style} aria-hidden={p.on ? 'false' : 'true'}>
-          {g.image
-            ? <img src={g.image.src} alt={g.image.alt[lang]} width={g.image.width} height={g.image.height} draggable="false" loading={j === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={j === 0 ? 'high' : undefined} />
-            : <div class="secret"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg></div>}
+          <img src={g.image.src} alt={g.image.alt[lang]} width={g.image.width} height={g.image.height} draggable="false" loading={j === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={j === 0 ? 'high' : undefined} />
           {g.placeholder && <span class="note">{t.placeholderArt}</span>}
           <span class="lite"></span>
           <figcaption><span class="chip">{g.status[lang]}</span><h2>{g.title[lang]}</h2></figcaption>
@@ -47,7 +45,7 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
   <div class="info">
     <div class="stars" id="stars" role="group" aria-label={t.choose}>
       {games.map((g, j) => (
-        <button type="button" aria-label={g.image ? g.title[lang] : `${g.title[lang]}, ${g.status[lang].toLowerCase()}`} aria-current={j === 0 ? 'true' : 'false'}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg></button>
+        <button type="button" aria-label={g.title[lang]} aria-current={j === 0 ? 'true' : 'false'}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg></button>
       ))}
     </div>
     <div class="stack descs" aria-live="polite">
@@ -66,7 +64,6 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
                 </a>
               );
             }
-            if (a.kind === 'anchor') return <a class:list={cls} href={a.href} data-go>{a.label[lang]}</a>;
             return (
               <a class:list={cls} href={a.href} target="_blank" rel="noopener">
                 {a.kind === 'store' && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={play}/></svg>}
