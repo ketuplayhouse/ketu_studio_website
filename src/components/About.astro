@@ -12,8 +12,8 @@ const es = lang === 'es';
   lang={lang}
   title={`${t.aboutTitle} · KeTu Playhouse`}
   description={es
-    ? 'KeTu Playhouse es un estudio independiente de juegos para móvil. Conoce nuestros juegos y cómo contactarnos.'
-    : 'KeTu Playhouse is an independent mobile game studio. Meet our games and find out how to reach us.'}
+    ? 'KeTu Playhouse es un estudio independiente de videojuegos para celular. Conoce nuestros juegos y escríbenos.'
+    : 'KeTu Playhouse is an independent mobile game studio. Meet our games and get in touch.'}
   path="/about.html"
   current="about"
 >
@@ -21,11 +21,11 @@ const es = lang === 'es';
     <article>
       <a class="back" href={localePath(lang, '/')}><span aria-hidden="true">←</span> {t.back}</a>
       <h1>{t.aboutTitle}</h1>
-      <p class="meta">{es ? 'Estudio independiente de juegos para móvil' : 'Independent mobile game studio'}</p>
+      <p class="meta">{es ? 'Estudio independiente de videojuegos para celular' : 'Independent mobile game studio'}</p>
       <p>{t.studioP1}</p>
       <p>{es
-        ? 'Hacemos juegos que se entienden en segundos y cuesta soltar. Cada uno tiene su propio mundo y su propio tono: unos van a toda velocidad y otros se juegan conteniendo la respiración.'
-        : 'We make games you understand in seconds and find hard to put down. Each one has its own world and its own tone: some run at full speed, others are played holding your breath.'}</p>
+        ? 'Cada juego tiene su propio tono: Keyboard Escape va a toda velocidad, Don’t Splash se juega conteniendo la respiración y EGO BALL se decide en la arena.'
+        : 'Each game has its own tone: Keyboard Escape runs at full speed, Don’t Splash is played holding your breath and EGO BALL is settled in the arena.'}</p>
 
       <h2>{es ? 'Nuestros juegos' : 'Our games'}</h2>
       <ul class="games">

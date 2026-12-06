@@ -1,7 +1,7 @@
 /* KeTu Playhouse: menu, game select, options, sounds and achievements. */
 
 type Prefs = { theme: '' | 'light' | 'dark'; snd: boolean; calm: boolean };
-type Achievement = 'opts' | 'all' | 'over';
+type Achievement = 'all' | 'over';
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
@@ -252,7 +252,7 @@ if (opts && form && typeof opts.showModal === 'function') {
     (field('snd') as HTMLInputElement).checked = prefs.snd;
     (field('calm') as HTMLInputElement).checked = prefs.calm;
   };
-  $('#openOpts')?.addEventListener('click', () => { fill(); opts.showModal(); pop(); unlock('opts'); });
+  $('#openOpts')?.addEventListener('click', () => { fill(); opts.showModal(); pop(); });
   form.addEventListener('change', () => {
     const theme = ((field('theme') as RadioNodeList).value || '') as Prefs['theme'];
     prefs = { theme, snd: (field('snd') as HTMLInputElement).checked, calm: (field('calm') as HTMLInputElement).checked };
