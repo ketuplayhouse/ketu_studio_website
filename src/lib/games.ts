@@ -35,8 +35,8 @@ export const games: Game[] = [
     color: '#d99ef2',
     status: { es: 'Disponible', en: 'Out now' },
     summary: {
-      es: 'Cada segundo corres más rápido. Escapa del teclado gigante antes de que te gane.',
-      en: 'Every second you run faster. Escape the giant keyboard before it beats you.',
+      es: 'Cada segundo ganas velocidad. Corre por un teclado gigante, mejora tus zapatillas y llega más lejos en cada partida.',
+      en: 'Every second you get faster. Run across a giant keyboard, upgrade your sneakers and go further every run.',
     },
     image: {
       src: '/img/ke.webp', width: 1200, height: 636,
@@ -47,7 +47,7 @@ export const games: Game[] = [
     },
     trailer: { youtube: '5XQYpU8MBPI', poster: '/img/ke-poster.webp' },
     actions: [
-      { kind: 'store', href: links.keyboardEscape, primary: true, label: { es: 'Ver en Google Play', en: 'Get it on Google Play' } },
+      { kind: 'store', href: links.keyboardEscape, primary: true, label: { es: 'Descargar gratis en Google Play', en: 'Get it free on Google Play' } },
       { kind: 'trailer', label: { es: 'Ver tráiler', en: 'Watch trailer' } },
     ],
   },
@@ -57,8 +57,8 @@ export const games: Game[] = [
     color: '#1e3f9a',
     status: { es: 'Próximamente', en: 'Coming soon' },
     summary: {
-      es: 'Si salpicas, algo en el agua te oye. Cruza 10 puertas sin hacer ruido.',
-      en: 'If you splash, something in the water hears you. Cross 10 doors without making a sound.',
+      es: 'Si salpicas, algo en el agua te oye. Cruza diez puertas sin hacer ruido.',
+      en: 'If you splash, something in the water hears you. Cross ten doors without making a sound.',
     },
     image: {
       src: '/img/ds.webp', width: 1400, height: 623,
@@ -77,8 +77,8 @@ export const games: Game[] = [
     color: '#18c8ff',
     status: { es: 'En desarrollo', en: 'In development' },
     summary: {
-      es: 'Una arena multijugador: devuelve la bola con espadas coleccionables.',
-      en: 'A multiplayer arena: send the ball back with collectible swords.',
+      es: 'Arena multijugador: devuelve la bola a espadazos y colecciona nuevas espadas.',
+      en: 'Multiplayer arena: hit the ball back with your sword and collect new ones.',
     },
     image: {
       src: '/img/eb.webp', width: 1200, height: 896,
@@ -88,7 +88,7 @@ export const games: Game[] = [
       },
     },
     actions: [
-      { kind: 'link', href: links.discord, primary: true, label: { es: 'Seguir el desarrollo', en: 'Follow development' } },
+      { kind: 'link', href: links.discord, primary: true, label: { es: 'Sigue el desarrollo en Discord', en: 'Follow development on Discord' } },
     ],
   },
 ];

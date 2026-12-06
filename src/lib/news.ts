@@ -34,14 +34,14 @@ export const news: NewsItem[] = [
     date: '2026-06-30',
     tag: { es: 'Keyboard Escape', en: 'Keyboard Escape' },
     title: { es: 'Keyboard Escape: Speed Up ya está en Google Play', en: 'Keyboard Escape: Speed Up is out on Google Play' },
-    body: { es: 'La versión 0.1.5 ya se puede descargar.', en: 'Version 0.1.5 is ready to download.' },
+    body: { es: 'Ya puedes descargarlo gratis en Android.', en: 'Download it free on Android.' },
   },
   {
     date: '2026-06-16',
     tag: { es: 'Estudio', en: 'Studio' },
     title: { es: 'Abrimos nuestro servidor de Discord', en: 'Our Discord server is open' },
     body: {
-      es: 'Avances, pruebas y novedades, antes que en ningún otro sitio.',
+      es: 'Avances, pruebas y novedades, antes que en ningún otro lugar.',
       en: 'Progress, tests and news, before anywhere else.',
     },
   },
