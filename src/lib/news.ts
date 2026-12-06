@@ -17,8 +17,8 @@ export const news: NewsItem[] = [
     tag: { es: 'Don’t Splash', en: 'Don’t Splash' },
     title: { es: 'Bedtime Stories: Don’t Splash está casi listo', en: 'Bedtime Stories: Don’t Splash is almost ready' },
     body: {
-      es: 'Diez puertas, diez criaturas y una regla: no salpicar. Llega a Google Play para mayores de 13 años.',
-      en: 'Ten doors, ten creatures and one rule: don’t splash. It arrives on Google Play for ages 13 and up.',
+      es: 'Diez puertas, diez criaturas y una regla: no salpicar. Llega pronto a Google Play.',
+      en: 'Ten doors, ten creatures and one rule: don’t splash. Coming soon to Google Play.',
     },
   },
   {
