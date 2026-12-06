@@ -267,7 +267,8 @@ if (bar && store.get('langbar', '') !== 'off') {
 }
 
 /* ---------- 404: game over with a countdown ---------- */
-const over = $('[data-over]');
+// Only the 404 page has #game-over. Never select by [data-over]: the achievement toast on every page carries that attribute.
+const over = $('#game-over');
 if (over) {
   const en = location.pathname.startsWith('/en/') || location.pathname === '/en';
   if (en) {
