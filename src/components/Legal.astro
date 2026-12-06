@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, localePath, type Lang } from '../lib/i18n';
+import meta from '../content/legal/meta.json';
+import privacyEs from '../content/legal/privacy.es.html?raw';
+import privacyEn from '../content/legal/privacy.en.html?raw';
+import termsEs from '../content/legal/terms.es.html?raw';
+import termsEn from '../content/legal/terms.en.html?raw';
+
+interface Props { lang: Lang; doc: 'privacy' | 'terms' }
+const { lang, doc } = Astro.props;
+const t = ui[lang];
+const body = { privacy: { es: privacyEs, en: privacyEn }, terms: { es: termsEs, en: termsEn } }[doc][lang];
+const m = (meta as Record<string, { title: string; updated: string }>)[`${doc}.${lang}`];
+const path = doc === 'privacy' ? '/privacy-policy.html' : '/terms-of-service.html';
+const description = doc === 'privacy'
+  ? (lang === 'es' ? 'Cómo tratan los juegos de KeTu Playhouse la información de los jugadores.' : 'How KeTu Playhouse games handle player information.')
+  : (lang === 'es' ? 'Condiciones de uso de los juegos y servicios de KeTu Playhouse.' : 'Terms of use for KeTu Playhouse games and services.');
+---
+<Base lang={lang} title={`${m.title} · KeTu Playhouse`} description={description} path={path} current={doc}>
+  <main class="doc" id="content" slot="stage">
+    <article>
+      <a class="back" href={localePath(lang, '/')}><span aria-hidden="true">←</span> {t.back}</a>
+      <h1>{m.title}</h1>
+      <p class="meta">{m.updated}</p>
+      <Fragment set:html={body} />
+    </article>
+  </main>
+</Base>

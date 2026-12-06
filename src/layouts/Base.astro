@@ -1,0 +1,151 @@
+---
+import '@fontsource/dela-gothic-one/latin-400.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
+import '../styles/global.css';
+import { ui, localePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Page path without the language prefix, e.g. "/" or "/about.html". Leave out for pages without a twin (404). */
+  path?: string;
+  /** Home page: menu links scroll within the page. */
+  home?: boolean;
+  /** Which footer page is current. */
+  current?: 'about' | 'privacy' | 'terms';
+  noindex?: boolean;
+  /** Only the page's own content: no menu, footer or dialogs (404). */
+  bare?: boolean;
+  jsonld?: object[];
+}
+
+const { lang, title, description, path, home = false, current, noindex = false, bare = false, jsonld = [] } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const site = Astro.site!.origin;
+const abs = (p: string) => new URL(p, site).href;
+const canonical = path ? abs(localePath(lang, path)) : undefined;
+const twin = path ? localePath(other, path) : localePath(other, '/');
+const homeHref = home ? '' : localePath(lang, '/');
+const self = localePath(lang, path ?? '/');
+const sections = [
+  ['games', t.menu.games],
+  ['news', t.menu.news],
+  ['studio', t.menu.studio],
+  ['community', t.menu.community],
+] as const;
+const ogImage = abs('/img/og.png');
+---
+<!DOCTYPE html>
+<html lang={lang} class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <meta name="robots" content="index, follow">}
+<meta name="theme-color" content="#141218">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+{canonical && <link rel="canonical" href={canonical}>}
+{path && <link rel="alternate" hreflang="es" href={abs(localePath('es', path))}>}
+{path && <link rel="alternate" hreflang="en" href={abs(localePath('en', path))}>}
+{path && <link rel="alternate" hreflang="x-default" href={abs(localePath('es', path))}>}
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeTu Playhouse">
+<meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'}>
+<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{canonical && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KeTu Playhouse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<script is:inline>
+(()=>{const r=document.documentElement;r.classList.remove('no-js');try{const p=JSON.parse(localStorage.getItem('ketu-prefs'))||{};if(p.theme==='light'||p.theme==='dark')r.dataset.theme=p.theme;if(p.calm)r.classList.add('calm')}catch(e){}})();
+</script>
+{jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="star" d="M12 1.5l3.1 6.4 7 1-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7L1.9 8.9l7-1z"/>
+</defs></svg>
+{bare ? <slot name="stage" /> : (<Fragment>
+<a class="skip" href={home ? '#games' : '#content'}>{t.skip}</a>
+
+<div class="wrap">
+<header class="side">
+  <a href={`${homeHref}#games`} data-go aria-label={`KeTu Playhouse, ${lang === 'es' ? 'inicio' : 'home'}`}><img class="logo" src="/img/logo.webp" alt="KeTu Playhouse" width="720" height="462"></a>
+  <nav class:list={['mnav', { away: !home }]} aria-label={t.menuLabel}>
+    <svg class="cursor" id="cursor" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg>
+    <ul class="menu" id="menu">
+      {sections.map(([id, label], k) => (
+        <li><a href={`${homeHref}#${id}`} data-go aria-current={home && k === 0 ? 'true' : undefined}>{label}</a></li>
+      ))}
+      <li><button type="button" id="openOpts" aria-haspopup="dialog">{t.menu.options}</button></li>
+    </ul>
+  </nav>
+  {home && <small>{t.hint}</small>}
+</header>
+<slot name="stage" />
+</div>
+
+<slot />
+
+<footer>
+  <div class="inner">
+    <span>© 2026 KeTu Playhouse</span>
+    <nav aria-label={t.footerNav}>
+      <a href={localePath(lang, '/about.html')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
+      <a href={localePath(lang, '/privacy-policy.html')} aria-current={current === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
+      <a href={localePath(lang, '/terms-of-service.html')} aria-current={current === 'terms' ? 'page' : undefined}>{t.terms}</a>
+      <a href={twin} hreflang={other} lang={other} data-lang-link>{other === 'en' ? 'English' : 'Español'}</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="opts" aria-labelledby="t-opts">
+  <form method="dialog" class="opts">
+    <h2 id="t-opts">{t.options}</h2>
+    <fieldset><legend>{t.theme}</legend><div class="seg">
+      <label><input type="radio" name="theme" value="" checked>{t.themes.auto}</label>
+      <label><input type="radio" name="theme" value="light">{t.themes.light}</label>
+      <label><input type="radio" name="theme" value="dark">{t.themes.dark}</label>
+    </div></fieldset>
+    <fieldset><legend>{t.language}</legend><div class="seg">
+      <a href={lang === 'es' ? self : twin} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined} data-lang-link={lang === 'es' ? undefined : ''}>Español</a>
+      <a href={lang === 'en' ? self : twin} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} data-lang-link={lang === 'en' ? undefined : ''}>English</a>
+    </div></fieldset>
+    <div class="row"><label for="snd">{t.sounds}</label><input type="checkbox" id="snd" name="snd"></div>
+    <div class="row"><label for="calm">{t.calm}</label><input type="checkbox" id="calm" name="calm"></div>
+    <button class="btn go" value="ok">{t.done}</button>
+  </form>
+</dialog>
+
+<div class="langbar" id="langbar" lang={other} data-lang={other} hidden>
+  <span>{t.otherLangNote}</span>
+  <a class="btn go" href={twin} hreflang={other} data-lang-link>{t.otherLangCta}</a>
+  <button class="x" type="button" id="langbarX" aria-label={t.dismiss}>×</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-opts={t.achievements.opts} data-all={t.achievements.all} data-over={t.achievements.over}>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg>
+  <div><b>{t.achievement}</b><span id="toastT"></span></div>
+</div>
+</Fragment>)}
+
+<script>
+import '../scripts/site';
+</script>
+</body>
+</html>

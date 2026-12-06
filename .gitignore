@@ -9,3 +9,8 @@ data/
 *.pem
 .DS_Store
 Thumbs.db
+
+# Astro
+node_modules/
+dist/
+.astro/
