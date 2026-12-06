@@ -3,7 +3,7 @@ import { links, type Lang } from './i18n';
 type T = Record<Lang, string>;
 
 export interface GameAction {
-  kind: 'store' | 'trailer' | 'link' | 'anchor';
+  kind: 'store' | 'trailer' | 'link';
   href?: string;
   label: T;
   primary?: boolean;
@@ -16,7 +16,7 @@ export interface Game {
   color: string;
   status: T;
   summary: T;
-  image?: { src: string; alt: T; width: number; height: number };
+  image: { src: string; alt: T; width: number; height: number };
   /** Set while the art is not a real capture of the game. */
   placeholder?: boolean;
   /** YouTube video ID: the trailer plays in an embed (youtube-nocookie) loaded only when opened. */
@@ -89,19 +89,6 @@ export const games: Game[] = [
     },
     actions: [
       { kind: 'link', href: links.discord, primary: true, label: { es: 'Seguir el desarrollo', en: 'Follow development' } },
-    ],
-  },
-  {
-    id: 'next',
-    title: { es: 'Siguiente juego', en: 'Next game' },
-    color: '#f07fb3',
-    status: { es: 'Sin anunciar', en: 'Unannounced' },
-    summary: {
-      es: 'Ya estamos trabajando en él. Lo contaremos primero en Discord.',
-      en: 'We are already working on it. We will tell you on Discord first.',
-    },
-    actions: [
-      { kind: 'anchor', href: '#community', label: { es: 'Unirse a la comunidad', en: 'Join the community' } },
     ],
   },
 ];
