@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
   <main class="over" id="game-over" slot="stage">
     <div>
       <h1>Game over</h1>
-      <p><span data-en="This page doesn't exist. Continue?">Esta página no existe. ¿Continuar?</span> <span id="count" aria-hidden="true">10</span></p>
-      <a class="btn" href="/" id="cont" data-en="Continue">Continuar</a>
+      <p><span data-en="This page doesn't exist.">Esta página no existe.</span> <span id="ask"><span data-en="Continue?">¿Continuar?</span> <span id="count" aria-hidden="true">10</span></span></p>
+      <a class="btn" href="/" id="cont" data-en="Continue" data-again="¿Empezar de nuevo?" data-again-en="Try again?">Continuar</a>
     </div>
   </main>
 </Base>
