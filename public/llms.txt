@@ -1,23 +1,23 @@
 # KeTu Playhouse
 
-> KeTu Playhouse es un estudio independiente de juegos para móvil. Cada juego tiene su propio mundo; el sitio web es el menú que los reúne.
-> KeTu Playhouse is an independent mobile game studio. Each game has its own world; the website is the menu that brings them together.
+> KeTu Playhouse es un estudio independiente de videojuegos para celular, con sede en Costa Rica.
+> KeTu Playhouse is an independent mobile game studio based in Costa Rica.
 
 ## Juegos / Games
 
 - **Keyboard Escape: Speed Up** (Android, Google Play, disponible / out now):
-  - ES: Cada segundo corres más rápido. Escapa del teclado gigante antes de que te gane.
-  - EN: Every second you run faster. Escape the giant keyboard before it beats you.
+  - ES: Cada segundo ganas velocidad. Corre por un teclado gigante, mejora tus zapatillas y llega más lejos en cada partida.
+  - EN: Every second you get faster. Run across a giant keyboard, upgrade your sneakers and go further every run.
   - Google Play: https://play.google.com/store/apps/details?id=com.ketuplayhouse.keyboardescape
   - Trailer: https://www.youtube.com/watch?v=5XQYpU8MBPI
 
-- **Bedtime Stories: Don't Splash** (Android, próximamente / coming soon, 13+):
-  - ES: Si salpicas, algo en el agua te oye. Cruza 10 puertas sin hacer ruido.
-  - EN: If you splash, something in the water hears you. Cross 10 doors without making a sound.
+- **Bedtime Stories: Don't Splash** (Android, próximamente / coming soon):
+  - ES: Si salpicas, algo en el agua te oye. Cruza diez puertas sin hacer ruido.
+  - EN: If you splash, something in the water hears you. Cross ten doors without making a sound.
 
 - **EGO BALL** (en desarrollo / in development):
-  - ES: Una arena multijugador: devuelve la bola con espadas coleccionables.
-  - EN: A multiplayer arena: send the ball back with collectible swords.
+  - ES: Arena multijugador: devuelve la bola a espadazos y colecciona nuevas espadas.
+  - EN: Multiplayer arena: hit the ball back with your sword and collect new ones.
 
 ## Páginas / Pages
 
