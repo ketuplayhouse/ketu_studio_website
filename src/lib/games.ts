@@ -39,10 +39,10 @@ export const games: Game[] = [
       en: 'Every second you run faster. Escape the giant keyboard before it beats you.',
     },
     image: {
-      src: '/img/ke.webp', width: 1400, height: 630,
+      src: '/img/ke.webp', width: 1200, height: 636,
       alt: {
-        es: 'Keyboard Escape: el personaje corre sobre un teclado gigante de colores',
-        en: 'Keyboard Escape: the character runs across a giant colourful keyboard',
+        es: 'Keyboard Escape: el personaje corre sobre un teclado gigante entre bastones de caramelo',
+        en: 'Keyboard Escape: the character runs across a giant keyboard between candy canes',
       },
     },
     trailer: { youtube: '5XQYpU8MBPI', poster: '/img/ke-poster.webp' },
