@@ -1,0 +1,277 @@
+/* KeTu Playhouse: menu, game select, options, sounds and achievements. */
+
+type Prefs = { theme: '' | 'light' | 'dark'; snd: boolean; calm: boolean };
+type Achievement = 'opts' | 'all' | 'over';
+
+const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
+const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+const root = document.documentElement;
+
+const store = {
+  get<T>(k: string, d: T): T {
+    try { return JSON.parse(localStorage.getItem('ketu-' + k) ?? 'null') ?? d; } catch { return d; }
+  },
+  set(k: string, v: unknown) {
+    try { localStorage.setItem('ketu-' + k, JSON.stringify(v)); } catch { /* private mode */ }
+  },
+};
+
+let prefs: Prefs = { theme: '', snd: false, calm: false, ...store.get<Partial<Prefs>>('prefs', {}) };
+const reduced = () => prefs.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function apply() {
+  if (prefs.theme) root.dataset.theme = prefs.theme; else delete root.dataset.theme;
+  root.classList.toggle('calm', prefs.calm);
+}
+
+/* ---------- sounds: soft modern UI clicks, synthesized, off by default ---------- */
+let ac: AudioContext | null = null;
+function ctx(): AudioContext | null {
+  if (!prefs.snd) return null;
+  try {
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return null;
+    ac = ac || new AC();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  } catch { return null; }
+}
+function tone(c: AudioContext, t: number, f1: number, f2: number, dur: number, vol: number, type: OscillatorType = 'sine') {
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.6);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function tick() {
+  const c = ctx(); if (!c) return;
+  const t = c.currentTime, src = c.createBufferSource();
+  const b = c.createBuffer(1, Math.floor(c.sampleRate * 0.015), c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  src.buffer = b;
+  const fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = 3200; fl.Q.value = 1.2;
+  const g = c.createGain(); g.gain.value = 0.12;
+  src.connect(fl).connect(g).connect(c.destination);
+  src.start(t);
+}
+function pop() { const c = ctx(); if (!c) return; const t = c.currentTime; tone(c, t, 420, 780, 0.09, 0.09); tone(c, t, 840, 1560, 0.06, 0.025, 'triangle'); }
+function chime() { const c = ctx(); if (!c) return; const t = c.currentTime; tone(c, t, 880, 880, 0.25, 0.06); tone(c, t + 0.08, 1320, 1320, 0.35, 0.05); }
+
+/* ---------- achievements ---------- */
+const got = new Set<Achievement>(store.get<Achievement[]>('logros', []));
+const toast = $('#toast');
+let toastTimer = 0;
+function showToast(k: Achievement) {
+  if (!toast) return;
+  const label = $('#toastT');
+  if (label) label.textContent = toast.dataset[k] ?? '';
+  toast.classList.add('show');
+  chime();
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3200);
+}
+function unlock(k: Achievement, later = false) {
+  if (got.has(k)) return;
+  got.add(k);
+  store.set('logros', [...got]);
+  if (later) store.set('toast', k); else showToast(k);
+}
+const pending = store.get<Achievement | null>('toast', null);
+if (pending && toast) { store.set('toast', null); setTimeout(() => showToast(pending), 600); }
+
+/* ---------- smooth, quick scroll for in-page links ---------- */
+let anim = 0;
+function scrollToEl(el: Element) {
+  cancelAnimationFrame(anim);
+  const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY), dy = y1 - y0;
+  if (reduced() || Math.abs(dy) < 2) { scrollTo(0, y1); return; }
+  const dur = Math.min(520, 260 + Math.abs(dy) * 0.12), t0 = performance.now();
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 4;
+    scrollTo(0, y0 + dy * e);
+    if (p < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+$$<HTMLAnchorElement>('a[data-go]').forEach((a) => a.addEventListener('click', (e) => {
+  const href = a.getAttribute('href') ?? '';
+  if (!href.startsWith('#')) return;
+  const el = document.getElementById(href.slice(1));
+  if (!el) return;
+  e.preventDefault();
+  history.replaceState(null, '', href);
+  scrollToEl(el);
+  pop();
+}));
+
+/* ---------- menu cursor and scroll spy ---------- */
+const cursor = $<SVGElement>('#cursor');
+const items = $$('#menu a, #menu button');
+const links = $$<HTMLAnchorElement>('#menu a');
+function point(el?: HTMLElement) {
+  if (cursor && el) cursor.style.transform = `translateY(${el.offsetTop + el.offsetHeight / 2 - 13}px)`;
+}
+const here = () => $('#menu a[aria-current=true]') ?? items[0];
+items.forEach((el, i) => {
+  el.addEventListener('mouseenter', () => { point(el); tick(); });
+  el.addEventListener('focus', () => point(el));
+  el.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); tick(); }
+  });
+});
+$('#menu')?.addEventListener('mouseleave', () => point(here()));
+const sectionIds = links.map((a) => a.getAttribute('href') ?? '').filter((h) => h.startsWith('#')).map((h) => h.slice(1));
+const watched = sectionIds.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+if (watched.length && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+      if (!$('#menu:hover')) point(here());
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  watched.forEach((el) => spy.observe(el));
+}
+point(here());
+addEventListener('resize', () => point(here()));
+document.fonts?.ready.then(() => point(here()));
+
+/* ---------- game select (coverflow) ---------- */
+const flow = $('#flow');
+const stage = $('#games');
+if (flow && stage) {
+  const cards = $$('.gc');
+  const stars = $$<HTMLButtonElement>('#stars button');
+  const panes = $$('.stack > *');
+  const n = cards.length;
+  let i0 = 0;
+  const seen = new Set<number>([0]);
+
+  const layout = () => cards.forEach((c, j) => {
+    let o = (((j - i0) % n) + n) % n;
+    if (o > n / 2) o -= n;
+    const a = Math.abs(o);
+    c.style.setProperty('--o', String(o));
+    c.style.setProperty('--s', String(a === 0 ? 1 : a === 1 ? 0.64 : 0.5));
+    c.style.setProperty('--z', String(10 - a));
+    c.style.setProperty('--a', String(a > 1 ? 0 : 1));
+    c.style.setProperty('--dim', String(a === 0 ? 0 : 0.58));
+    c.classList.toggle('on', a === 0);
+    c.setAttribute('aria-hidden', String(a !== 0));
+  });
+
+  const show = (i: number, quiet = false) => {
+    i0 = ((i % n) + n) % n;
+    layout();
+    const c = cards[i0];
+    stage.style.setProperty('--g', c.dataset.g ?? '');
+    panes.forEach((el) => {
+      const on = el.parentElement?.children[i0] === el;
+      el.classList.toggle('cur', on);
+      el.inert = !on;
+    });
+    stars.forEach((b, j) => b.setAttribute('aria-current', String(j === i0)));
+    if (!quiet) {
+      c.classList.remove('flash');
+      void c.offsetWidth;
+      c.classList.add('flash');
+      pop();
+    }
+    seen.add(i0);
+    if (seen.size === n) unlock('all');
+  };
+
+  cards.forEach((c, j) => c.addEventListener('click', () => { if (j !== i0) show(j); }));
+  $('#prev')?.addEventListener('click', () => show(i0 - 1));
+  $('#next')?.addEventListener('click', () => show(i0 + 1));
+  stars.forEach((b, j) => { b.addEventListener('click', () => show(j)); b.addEventListener('mouseenter', tick); });
+  flow.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(i0 + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i0 - 1); }
+  });
+  let px: number | null = null, py = 0;
+  flow.addEventListener('pointerdown', (e) => { if ((e.target as Element).closest('button')) return; px = e.clientX; py = e.clientY; });
+  flow.addEventListener('pointerup', (e) => {
+    if (px === null) return;
+    const dx = e.clientX - px, dy = e.clientY - py;
+    px = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i0 + (dx < 0 ? 1 : -1));
+  });
+  flow.addEventListener('pointercancel', () => { px = null; });
+  show(0, true);
+}
+
+/* ---------- trailers ---------- */
+$$<HTMLButtonElement>('[data-trailer]').forEach((b) => {
+  const dlg = document.getElementById(`trailer-${b.dataset.trailer}`) as HTMLDialogElement | null;
+  const vid = dlg?.querySelector('video');
+  if (!dlg || !vid || typeof dlg.showModal !== 'function') return;
+  b.addEventListener('click', () => { dlg.showModal(); pop(); vid.play().catch(() => {}); });
+  dlg.addEventListener('close', () => vid.pause());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+});
+
+/* ---------- options ---------- */
+const opts = $<HTMLDialogElement>('#opts');
+const form = opts?.querySelector('form');
+if (opts && form && typeof opts.showModal === 'function') {
+  const field = (name: string) => form.elements.namedItem(name);
+  const fill = () => {
+    const theme = field('theme') as RadioNodeList | null;
+    if (theme) theme.value = prefs.theme;
+    (field('snd') as HTMLInputElement).checked = prefs.snd;
+    (field('calm') as HTMLInputElement).checked = prefs.calm;
+  };
+  $('#openOpts')?.addEventListener('click', () => { fill(); opts.showModal(); pop(); unlock('opts'); });
+  form.addEventListener('change', () => {
+    const theme = ((field('theme') as RadioNodeList).value || '') as Prefs['theme'];
+    prefs = { theme, snd: (field('snd') as HTMLInputElement).checked, calm: (field('calm') as HTMLInputElement).checked };
+    store.set('prefs', prefs);
+    apply();
+    tick();
+  });
+  opts.addEventListener('click', (e) => { if (e.target === opts) opts.close(); });
+} else {
+  $('#openOpts')?.setAttribute('hidden', '');
+}
+
+/* ---------- language: suggest the other version once, never redirect ---------- */
+$$('[data-lang-link]').forEach((a) => a.addEventListener('click', () => store.set('langbar', 'off')));
+const bar = $('#langbar');
+if (bar && store.get('langbar', '') !== 'off') {
+  const want = (navigator.languages?.[0] || navigator.language || '').slice(0, 2).toLowerCase();
+  if (want === bar.dataset.lang) bar.hidden = false;
+  $('#langbarX')?.addEventListener('click', () => { bar.hidden = true; store.set('langbar', 'off'); });
+}
+
+/* ---------- 404: game over with a countdown ---------- */
+const over = $('[data-over]');
+if (over) {
+  const en = location.pathname.startsWith('/en/') || location.pathname === '/en';
+  if (en) {
+    root.lang = 'en';
+    $$('[data-en]').forEach((el) => { el.textContent = el.dataset.en ?? ''; });
+    document.title = 'Game over · KeTu Playhouse';
+  }
+  const home = en ? '/en/' : '/';
+  const cont = $<HTMLAnchorElement>('#cont');
+  const count = $('#count');
+  if (cont) {
+    cont.href = home;
+    cont.focus();
+    cont.addEventListener('click', () => unlock('over', true));
+  }
+  let k = 10;
+  const timer = setInterval(() => {
+    k--;
+    if (count) count.textContent = String(k);
+    if (k <= 0) { clearInterval(timer); unlock('over', true); location.href = home; }
+  }, 1000);
+}
+
+apply();
