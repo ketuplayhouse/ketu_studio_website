@@ -9,6 +9,7 @@ npm install
 npm run dev       # http://localhost:4321 con recarga automática
 npm run build     # genera la web final en dist/
 npm run preview   # sirve dist/ para revisarla
+npm run format    # ordena el CSS (una propiedad por línea)
 ```
 
 ## Dónde se cambia cada cosa
