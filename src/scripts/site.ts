@@ -16,7 +16,7 @@ const store = {
   },
 };
 
-let prefs: Prefs = { theme: '', snd: false, calm: false, ...store.get<Partial<Prefs>>('prefs', {}) };
+let prefs: Prefs = { theme: '', snd: true, calm: false, ...store.get<Partial<Prefs>>('prefs', {}) };
 const reduced = () => prefs.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function apply() {
@@ -110,7 +110,7 @@ $$<HTMLAnchorElement>('a[data-go]').forEach((a) => a.addEventListener('click', (
 
 /* ---------- menu cursor and scroll spy ---------- */
 const cursor = $<SVGElement>('#cursor');
-const items = $$('#menu a, #menu button');
+const items = $$('#menu a');
 const links = $$<HTMLAnchorElement>('#menu a');
 function point(el?: HTMLElement) {
   if (cursor && el) cursor.style.transform = `translateY(${el.offsetTop + el.offsetHeight / 2 - 13}px)`;
