@@ -14,5 +14,13 @@
   "terms.en": {
     "title": "Terms of Service",
     "updated": "Last updated: December 5, 2026"
+  },
+  "discord.es": {
+    "title": "Política de privacidad del bot de Discord",
+    "updated": "Última actualización: 8 de diciembre de 2026"
+  },
+  "discord.en": {
+    "title": "Discord Bot Privacy Policy",
+    "updated": "Last updated: December 8, 2026"
   }
 }
