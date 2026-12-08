@@ -14,7 +14,7 @@ interface Props {
   /** Home page: menu links scroll within the page. */
   home?: boolean;
   /** Which footer page is current. */
-  current?: 'about' | 'privacy' | 'terms';
+  current?: 'about' | 'privacy' | 'terms' | 'discord';
   noindex?: boolean;
   /** Only the page's own content: no menu, footer or dialogs (404). */
   bare?: boolean;
@@ -125,6 +125,7 @@ const ogImage = abs('/img/og.png');
       <a href={localePath(lang, '/about.html')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
       <a href={localePath(lang, '/privacy-policy.html')} aria-current={current === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
       <a href={localePath(lang, '/terms-of-service.html')} aria-current={current === 'terms' ? 'page' : undefined}>{t.terms}</a>
+      <a href={localePath(lang, '/discord-privacy.html')} aria-current={current === 'discord' ? 'page' : undefined}>{t.discordPrivacy}</a>
     </nav>
   </div>
 </footer>
