@@ -68,7 +68,7 @@ export const games: Game[] = [
       },
     },
     actions: [
-      { kind: 'link', href: links.discord, primary: true, label: { es: 'Avisarme en Discord', en: 'Get notified on Discord' } },
+      { kind: 'link', href: links.discord, primary: true, label: { es: 'Únete a la prueba cerrada', en: 'Join the closed test' } },
     ],
   },
   {
