@@ -720,6 +720,21 @@ h3,
 .soc .dc svg {
   color: var(--pink);
 }
+.soc-note {
+  grid-column: 1;
+  grid-row: 2;
+  margin: -10px 0 0;
+  font-size: 14px;
+}
+.soc-note a {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--soft);
+  text-underline-offset: 3px;
+}
+.soc-note a:hover {
+  color: var(--ink);
+}
 
 /* text pages: about, privacy, terms */
 .doc {
@@ -1151,6 +1166,9 @@ legend {
   .two,
   .soc {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .soc-note {
+    grid-row: auto;
   }
 }
 @media (max-width: 600px) {
