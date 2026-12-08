@@ -7,6 +7,7 @@ const pages = [
   { path: '/about.html', lastmod: '2026-12-05' },
   { path: '/privacy-policy.html', lastmod: '2026-12-05' },
   { path: '/terms-of-service.html', lastmod: '2026-12-05' },
+  { path: '/discord-privacy.html', lastmod: '2026-12-08' },
 ];
 
 export const GET: APIRoute = ({ site }) => {

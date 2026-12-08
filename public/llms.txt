@@ -25,6 +25,7 @@
 - [Sobre el estudio / About](https://ketuplayhouse.com/about.html) · [EN](https://ketuplayhouse.com/en/about.html)
 - [Política de privacidad / Privacy policy](https://ketuplayhouse.com/privacy-policy.html) · [EN](https://ketuplayhouse.com/en/privacy-policy.html)
 - [Términos de uso / Terms of service](https://ketuplayhouse.com/terms-of-service.html) · [EN](https://ketuplayhouse.com/en/terms-of-service.html)
+- [Privacidad del bot de Discord / Discord bot privacy](https://ketuplayhouse.com/discord-privacy.html) · [EN](https://ketuplayhouse.com/en/discord-privacy.html)
 
 ## Comunidad y contacto / Community and contact
 
