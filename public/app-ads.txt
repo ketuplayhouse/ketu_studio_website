@@ -1,5 +1,5 @@
 # KeTu Playhouse - Official app-ads.txt
-# Last Updated: 2026-12-09
+# Last Updated: 2026-12-10
 # Managed networks: Google AdMob, Odeeo, Adverty
 
 google.com, pub-8838761117101664, DIRECT, f08c47fec0942fa0
@@ -866,4 +866,14 @@ ergadx.com,4014,RESELLER
 onetag.com,976d28232a62632,RESELLER
 ppc.buzz,b7b16ecf8ca53723593894116071700c36912,RESELLER
 thirdpresence.com,764243,RESELLER
+loopme.com,11686,RESELLER,6c8d5f95897a5a3b
+freewheel.tv,545588-r-524565,RESELLER
+openx.com,656469748,RESELLER,6a698e2ec38604c6
+triplelift.com,14933,RESELLER,6c33edb13117fd86
+consumable.com,2001688,RESELLER,aefcd3d2f45b5070
+sharethrough.com,5759,RESELLER,d53b998a7bd4ecd2
+freewheel.tv,545588-r-523319,RESELLER
+rubiconproject.com,27814,RESELLER,0bfd66d529a55807
+smartadserver.com,5759,RESELLER,060d053dcf45cbf3
+smilewanted.com,4844,RESELLER
 #Adverty app-ads.txt END
