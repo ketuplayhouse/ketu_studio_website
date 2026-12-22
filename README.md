@@ -7,7 +7,7 @@ Sitio del estudio KeTu Playhouse, hecho con [Astro](https://astro.build). Es est
 ```sh
 npm install
 npm run dev       # http://localhost:4321 con recarga automática
-npm run build     # genera la web final en dist/
+npm run build     # revisa el código, genera la web en dist/ y comprueba los enlaces internos
 npm run preview   # sirve dist/ para revisarla
 npm run format    # ordena el CSS (una propiedad por línea)
 ```
@@ -17,6 +17,7 @@ npm run format    # ordena el CSS (una propiedad por línea)
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | Los juegos del carrusel (orden, color de brillo, textos, botones, tráiler) | `src/lib/games.ts` |
+| La posición de las tarjetas del carrusel | `src/lib/carousel.ts` |
 | Las noticias | `src/lib/news.ts` |
 | Textos del menú, del estudio, correos y redes | `src/lib/i18n.ts` |
 | Política de privacidad y términos | `src/content/legal/*.html` y `meta.json` |
