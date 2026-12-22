@@ -1,14 +1,24 @@
+import { execFileSync } from 'node:child_process';
 import type { APIRoute } from 'astro';
 import { langs, localePath } from '../lib/i18n';
 
-/** Pages that exist in both languages. Update lastmod when a page changes. */
+/** Date of the last commit that touched the content of a page. */
+function lastChange(files: string[]): string {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim();
+    if (date) return date;
+  } catch { /* built outside git */ }
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Pages that exist in both languages, with the files that hold their content. */
 const pages = [
-  { path: '/', lastmod: '2026-12-05' },
-  { path: '/about.html', lastmod: '2026-12-05' },
-  { path: '/privacy-policy.html', lastmod: '2026-12-05' },
-  { path: '/terms-of-service.html', lastmod: '2026-12-05' },
-  { path: '/discord-privacy.html', lastmod: '2026-12-08' },
-];
+  { path: '/', files: ['src/components/Home.astro', 'src/components/Stage.astro', 'src/lib/games.ts', 'src/lib/news.ts', 'src/lib/i18n.ts'] },
+  { path: '/about.html', files: ['src/components/About.astro', 'src/lib/games.ts', 'src/lib/i18n.ts'] },
+  { path: '/privacy-policy.html', files: ['src/content/legal/privacy.es.html', 'src/content/legal/privacy.en.html'] },
+  { path: '/terms-of-service.html', files: ['src/content/legal/terms.es.html', 'src/content/legal/terms.en.html'] },
+  { path: '/discord-privacy.html', files: ['src/content/legal/discord.es.html', 'src/content/legal/discord.en.html'] },
+].map(({ path, files }) => ({ path, lastmod: lastChange(files) }));
 
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
