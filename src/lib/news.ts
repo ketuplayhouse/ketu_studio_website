@@ -13,12 +13,12 @@ export interface NewsItem {
 /** Newest first. */
 export const news: NewsItem[] = [
   {
-    date: null,
+    date: '2026-12-08',
     tag: { es: 'Don’t Splash', en: 'Don’t Splash' },
-    title: { es: 'Bedtime Stories: Don’t Splash está casi listo', en: 'Bedtime Stories: Don’t Splash is almost ready' },
+    title: { es: 'Prueba cerrada de Bedtime Stories: Don’t Splash', en: 'Closed test for Bedtime Stories: Don’t Splash' },
     body: {
-      es: 'Diez puertas, diez criaturas y una regla: no salpicar. Llega pronto a Google Play.',
-      en: 'Ten doors, ten creatures and one rule: don’t splash. Coming soon to Google Play.',
+      es: 'Diez puertas, diez criaturas y una regla: no salpicar. Apúntate en nuestro Discord para jugarlo antes de que salga en Google Play.',
+      en: 'Ten doors, ten creatures and one rule: don’t splash. Sign up on our Discord to play it before it reaches Google Play.',
     },
   },
   {

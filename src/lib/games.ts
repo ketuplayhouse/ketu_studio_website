@@ -17,8 +17,6 @@ export interface Game {
   status: T;
   summary: T;
   image: { src: string; alt: T; width: number; height: number };
-  /** Set while the art is not a real capture of the game. */
-  placeholder?: boolean;
   /** YouTube video ID: the trailer plays in an embed (youtube-nocookie) loaded only when opened. */
   trailer?: { youtube: string; poster: string };
   actions: GameAction[];
@@ -39,7 +37,7 @@ export const games: Game[] = [
       en: 'Every second you get faster. Run across a giant keyboard, upgrade your sneakers and go further every run.',
     },
     image: {
-      src: '/img/ke.webp', width: 1200, height: 636,
+      src: '/img/ke.webp', width: 1200, height: 622,
       alt: {
         es: 'Keyboard Escape: el personaje corre sobre un teclado gigante entre bastones de caramelo',
         en: 'Keyboard Escape: the character runs across a giant keyboard between candy canes',
@@ -81,7 +79,7 @@ export const games: Game[] = [
       en: 'Multiplayer arena: hit the ball back with your sword and collect new ones.',
     },
     image: {
-      src: '/img/eb.webp', width: 1200, height: 896,
+      src: '/img/eb.webp', width: 1112, height: 625,
       alt: {
         es: 'EGO BALL: un personaje con sudadera negra se agacha con dos espadas azules entre llamas',
         en: 'EGO BALL: a character in a black hoodie crouches with two blue swords among flames',

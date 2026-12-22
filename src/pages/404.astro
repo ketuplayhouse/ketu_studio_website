@@ -5,8 +5,22 @@ import Base from '../layouts/Base.astro';
   <main class="over" id="game-over" slot="stage">
     <div>
       <h1>Game over</h1>
-      <p><span data-en="This page doesn't exist.">Esta página no existe.</span> <span id="ask"><span data-en="Continue?">¿Continuar?</span> <span id="count" aria-hidden="true">10</span></span></p>
-      <a class="btn" href="/" id="cont" data-en="Continue" data-again="¿Empezar de nuevo?" data-again-en="Try again?">Continuar</a>
+      <div data-over-lang="es">
+        <p>Esta página no existe. <span class="ask">¿Continuar? <span class="count" aria-hidden="true"></span></span></p>
+        <a class="btn" href="/" data-again="¿Empezar de nuevo?">Continuar</a>
+      </div>
+      <div data-over-lang="en" lang="en">
+        <p>This page doesn’t exist. <span class="ask">Continue? <span class="count" aria-hidden="true"></span></span></p>
+        <a class="btn" href="/en/" data-again="Try again?">Continue</a>
+      </div>
     </div>
+    <script is:inline>
+      /* Both languages are in the page; keep the one the address asks for. */
+      (() => {
+        const lang = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'es';
+        document.documentElement.lang = lang;
+        document.querySelector(`[data-over-lang]:not([data-over-lang=${lang}])`).remove();
+      })();
+    </script>
   </main>
 </Base>

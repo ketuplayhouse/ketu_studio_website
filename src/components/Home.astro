@@ -40,7 +40,8 @@ const icons = {
 };
 ---
 <Base lang={lang} title={t.homeTitle} description={t.homeDescription} path="/" home jsonld={jsonld}>
-  <Stage slot="stage" lang={lang} />
+  <main class="home" slot="stage">
+  <Stage lang={lang} />
 
   <section class="band" id="news" aria-labelledby="t-news">
     <div class="inner">
@@ -86,4 +87,5 @@ const icons = {
       </div>
     </div>
   </section>
+  </main>
 </Base>
