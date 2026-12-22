@@ -1,4 +1,5 @@
 import type { Lang } from './i18n';
+import { games } from './games';
 
 type T = Record<Lang, string>;
 
@@ -6,6 +7,8 @@ export interface NewsItem {
   /** ISO date, or null while it has no date yet. */
   date: string | null;
   tag: T;
+  /** Picture beside the text on wide screens: the game's capture. Without a game, the studio logo. */
+  game?: string;
   title: T;
   body: T;
 }
@@ -15,6 +18,7 @@ export const news: NewsItem[] = [
   {
     date: '2026-12-08',
     tag: { es: 'Don’t Splash', en: 'Don’t Splash' },
+    game: 'dont-splash',
     title: { es: 'Prueba cerrada de Bedtime Stories: Don’t Splash', en: 'Closed test for Bedtime Stories: Don’t Splash' },
     body: {
       es: 'Diez puertas, diez criaturas y una regla: no salpicar. Apúntate en nuestro Discord para jugarlo antes de que salga en Google Play.',
@@ -24,6 +28,7 @@ export const news: NewsItem[] = [
   {
     date: '2026-07-27',
     tag: { es: 'EGO BALL', en: 'EGO BALL' },
+    game: 'ego-ball',
     title: { es: 'EGO BALL entra en desarrollo', en: 'EGO BALL enters development' },
     body: {
       es: 'Empezamos el prototipo en Unity de nuestra arena multijugador.',
@@ -33,6 +38,7 @@ export const news: NewsItem[] = [
   {
     date: '2026-06-30',
     tag: { es: 'Keyboard Escape', en: 'Keyboard Escape' },
+    game: 'keyboard-escape',
     title: { es: 'Keyboard Escape: Speed Up ya está en Google Play', en: 'Keyboard Escape: Speed Up is out on Google Play' },
     body: { es: 'Ya puedes descargarlo gratis en Android.', en: 'Download it free on Android.' },
   },
@@ -46,6 +52,10 @@ export const news: NewsItem[] = [
     },
   },
 ];
+
+export function newsImage(item: NewsItem) {
+  return games.find((g) => g.id === item.game)?.image ?? { src: '/img/logo.webp', width: 720, height: 462 };
+}
 
 export function formatDate(iso: string | null, lang: Lang): string {
   if (!iso) return lang === 'es' ? 'Pronto' : 'Soon';

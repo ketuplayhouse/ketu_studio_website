@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Stage from './Stage.astro';
 import { ui, links, localePath, type Lang } from '../lib/i18n';
 import { games } from '../lib/games';
-import { news, formatDate } from '../lib/news';
+import { news, newsImage, formatDate } from '../lib/news';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -51,6 +51,7 @@ const icons = {
           <li>
             {item.date ? <time datetime={item.date}>{formatDate(item.date, lang)}</time> : <span class="when"><b>{formatDate(null, lang)}</b></span>}
             <div><span class="chip">{item.tag[lang]}</span><h3>{item.title[lang]}</h3><p>{item.body[lang]}</p></div>
+            <img class:list={['thumb', { logo: !item.game }]} src={newsImage(item).src} width={newsImage(item).width} height={newsImage(item).height} alt="" loading="lazy">
           </li>
         ))}
       </ol>
