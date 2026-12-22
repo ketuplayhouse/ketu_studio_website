@@ -89,7 +89,7 @@ const ogImage = abs('/img/og.png');
   <button class="x" type="button" id="langbarX" lang={lang} aria-label={t.dismiss}>×</button>
 </aside>
 
-<div class="wrap">
+<div class:list={['wrap', { front: home }]}>
 <header class="side">
   <a href={`${homeHref}#games`} data-go aria-label={`KeTu Playhouse, ${lang === 'es' ? 'inicio' : 'home'}`}><img class="logo" src="/img/logo.webp" alt="KeTu Playhouse" width="720" height="462"></a>
   <nav class:list={['mnav', { away: !home }]} aria-label={t.menuLabel}>
