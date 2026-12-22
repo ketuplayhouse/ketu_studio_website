@@ -126,6 +126,11 @@ h3,
   max-height: 100svh;
   align-self: start;
 }
+/* On the front page the menu belongs to the first screen: it scrolls away with it,
+   because the sections below use the full width and it would cover their text. */
+:where(.front) .side {
+  position: relative;
+}
 .side .logo {
   width: 100%;
   max-width: 180px;
