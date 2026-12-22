@@ -58,8 +58,8 @@ const ogImage = abs('/img/og.png');
 <link rel="sitemap" href="/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeTu Playhouse">
-<meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'}>
-<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'}>
+<meta property="og:locale" content={lang === 'es' ? 'es_LA' : 'en_US'}>
+<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_LA'}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 {canonical && <meta property="og:url" content={canonical}>}
@@ -72,7 +72,7 @@ const ogImage = abs('/img/og.png');
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
 <script is:inline>
-(()=>{const r=document.documentElement;r.classList.remove('no-js');try{const p=JSON.parse(localStorage.getItem('ketu-prefs'))||{};if(p.theme==='light'||p.theme==='dark')r.dataset.theme=p.theme;if(p.calm)r.classList.add('calm')}catch(e){}})();
+(()=>{const r=document.documentElement;r.classList.remove('no-js');try{const p=JSON.parse(localStorage.getItem('ketu-prefs'))||{};if(p.theme==='light'||p.theme==='dark')r.dataset.theme=p.theme;if(p.calm)r.classList.add('calm');const l=(navigator.languages&&navigator.languages[0]||navigator.language||'').slice(0,2).toLowerCase();if((l==='es'||l==='en')&&l!==r.lang&&localStorage.getItem('ketu-langbar')!=='"off"')r.classList.add('other-lang')}catch(e){}})();
 </script>
 {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
@@ -82,6 +82,12 @@ const ogImage = abs('/img/og.png');
 </defs></svg>
 {bare ? <slot name="stage" /> : (<Fragment>
 <a class="skip" href={home ? '#games' : '#content'}>{t.skip}</a>
+
+<aside class="langbar" id="langbar" lang={other} aria-label={ui[other].language}>
+  <span>{t.otherLangNote}</span>
+  <a class="btn go" href={twin} hreflang={other} data-lang-link>{t.otherLangCta}</a>
+  <button class="x" type="button" id="langbarX" lang={lang} aria-label={t.dismiss}>×</button>
+</aside>
 
 <div class="wrap">
 <header class="side">
@@ -104,7 +110,7 @@ const ogImage = abs('/img/og.png');
             : <svg viewBox="0 0 19 13" aria-hidden="true"><rect width="19" height="13" fill="#b22234"/><path d="M0 1.5h19M0 3.5h19M0 5.5h19M0 7.5h19M0 9.5h19M0 11.5h19" stroke="#fff"/><rect width="7.6" height="7" fill="#3c3b6e"/></svg>;
           return l === lang
             ? <span aria-current="true" lang={l}>{flag}{l.toUpperCase()}</span>
-            : <a href={twin} hreflang={l} lang={l} data-lang-link aria-label={l === 'en' ? 'English' : 'Español'}>{flag}{l.toUpperCase()}</a>;
+            : <a href={twin} hreflang={l} lang={l} data-lang-link aria-label={l === 'en' ? 'EN, English' : 'ES, Español'}>{flag}{l.toUpperCase()}</a>;
         })}
       </nav>
       <button class="gear" type="button" id="openOpts" aria-haspopup="dialog" aria-label={t.menu.options} title={t.menu.options}>
@@ -120,7 +126,7 @@ const ogImage = abs('/img/og.png');
 
 <footer>
   <div class="inner">
-    <span>© 2026 KeTu Playhouse</span>
+    <span>© {new Date().getFullYear()} KeTu Playhouse</span>
     <nav aria-label={t.footerNav}>
       <a href={localePath(lang, '/about.html')} aria-current={current === 'about' ? 'page' : undefined}>{t.about}</a>
       <a href={localePath(lang, '/privacy-policy.html')} aria-current={current === 'privacy' ? 'page' : undefined}>{t.privacy}</a>
@@ -147,12 +153,6 @@ const ogImage = abs('/img/og.png');
     <button class="btn go" value="ok">{t.done}</button>
   </form>
 </dialog>
-
-<div class="langbar" id="langbar" lang={other} data-lang={other} hidden>
-  <span>{t.otherLangNote}</span>
-  <a class="btn go" href={twin} hreflang={other} data-lang-link>{t.otherLangCta}</a>
-  <button class="x" type="button" id="langbarX" aria-label={t.dismiss}>×</button>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" data-all={t.achievements.all} data-over={t.achievements.over}>
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#star"/></svg>

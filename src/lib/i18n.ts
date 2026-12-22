@@ -10,9 +10,8 @@ export function localePath(lang: Lang, path = '/'): string {
 
 export const ui = {
   es: {
-    siteTitle: 'KeTu Playhouse',
     homeTitle: 'KeTu Playhouse: videojuegos independientes para celular',
-    homeDescription: 'Estudio independiente de videojuegos para celular. Descarga gratis Keyboard Escape: Speed Up en Google Play y sigue Bedtime Stories: Don’t Splash y EGO BALL, que vienen en camino.',
+    homeDescription: 'Estudio independiente de videojuegos para celular. Descarga gratis Keyboard Escape en Google Play y sigue Don’t Splash y EGO BALL, que vienen en camino.',
     skip: 'Saltar al contenido',
     menuLabel: 'Menú principal',
     menu: { games: 'Juegos', news: 'Noticias', studio: 'Estudio', community: 'Comunidad', options: 'Opciones' },
@@ -23,7 +22,6 @@ export const ui = {
     prev: 'Juego anterior',
     next: 'Juego siguiente',
     choose: 'Elegir juego',
-    placeholderArt: 'Arte provisional hecho con IA',
     newsTitle: 'Noticias',
     studioTitle: 'El estudio',
     studioP1: 'Somos KeTu Playhouse, un estudio independiente de videojuegos para celular. Publicamos en Google Play y compartimos cada paso del desarrollo en Discord.',
@@ -64,7 +62,6 @@ export const ui = {
     aboutTitle: 'Sobre KeTu Playhouse',
   },
   en: {
-    siteTitle: 'KeTu Playhouse',
     homeTitle: 'KeTu Playhouse: independent mobile games',
     homeDescription: 'Independent mobile game studio. Get Keyboard Escape: Speed Up free on Google Play and follow Bedtime Stories: Don’t Splash and EGO BALL, which are on the way.',
     skip: 'Skip to content',
@@ -77,7 +74,6 @@ export const ui = {
     prev: 'Previous game',
     next: 'Next game',
     choose: 'Choose a game',
-    placeholderArt: 'Placeholder AI art',
     newsTitle: 'News',
     studioTitle: 'The studio',
     studioP1: 'We are KeTu Playhouse, an independent mobile game studio. We publish on Google Play and share every step of development on Discord.',

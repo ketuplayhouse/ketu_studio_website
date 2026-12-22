@@ -1,25 +1,16 @@
 ---
 import { ui, type Lang } from '../lib/i18n';
 import { games } from '../lib/games';
+import { place } from '../lib/carousel';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const n = games.length;
 
-/** Same maths as the client layout(), so the first paint is already right. */
-function pos(j: number) {
-  let o = ((j % n) + n) % n;
-  if (o > n / 2) o -= n;
-  const a = Math.abs(o);
-  return {
-    style: `--o:${o};--s:${a === 0 ? 1 : a === 1 ? 0.64 : 0.5};--z:${10 - a};--a:${a > 1 ? 0 : 1};--dim:${a === 0 ? 0 : 0.58}`,
-    on: a === 0,
-  };
-}
 const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9.1-.9.6z';
 ---
-<main class="stage" id="games" aria-labelledby="t-games" style={`--g:${games[0].color}`}>
+<section class="stage" id="games" aria-labelledby="t-games" style={`--g:${games[0].color}`}>
   <div class="stage-head">
     <p class="pick" id="t-games">{t.pick}</p>
     <h1>{t.pickSub}</h1>
@@ -28,11 +19,10 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
   <div class="flow" id="flow" tabindex="0" role="region" aria-roledescription={lang === 'es' ? 'carrusel' : 'carousel'} aria-label={t.carousel}>
     <div class="bloom" aria-hidden="true"></div>
     {games.map((g, j) => {
-      const p = pos(j);
+      const { selected, vars } = place(j, 0, n);
       return (
-        <figure class:list={['gc', { on: p.on }]} data-g={g.color} style={p.style} aria-hidden={p.on ? 'false' : 'true'}>
+        <figure class:list={['gc', { on: selected }]} data-g={g.color} style={vars} aria-hidden={selected ? 'false' : 'true'}>
           <img src={g.image.src} alt={g.image.alt[lang]} width={g.image.width} height={g.image.height} draggable="false" loading={j === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={j === 0 ? 'high' : undefined} />
-          {g.placeholder && <span class="note">{t.placeholderArt}</span>}
           <span class="lite"></span>
           <figcaption><span class="chip">{g.status[lang]}</span><h2>{g.title[lang]}</h2></figcaption>
         </figure>
@@ -75,11 +65,11 @@ const play = 'M4 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.3.4-.8 0-1.1l-15-8.8c-.4-.2-.9
       ))}
     </div>
   </div>
-</main>
+</section>
 
 {games.filter((g) => g.trailer).map((g) => (
   <dialog class="trailer" id={`trailer-${g.id}`} aria-label={`${t.trailerOf} ${g.title[lang]}`}>
     <div class="yt" data-yt={g.trailer!.youtube} data-title={`${t.trailerOf} ${g.title[lang]}`} style={`background-image:url(${g.trailer!.poster})`}></div>
-    <form method="dialog"><a href={`https://www.youtube.com/watch?v=${g.trailer!.youtube}`} target="_blank" rel="noopener">{lang === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}</a><button class="btn" value="x">{t.close}</button></form>
+    <form method="dialog"><a href={`https://www.youtube.com/watch?v=${g.trailer!.youtube}`} target="_blank" rel="noopener">{lang === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}</a><button class="btn" value="x" autofocus>{t.close}</button></form>
   </dialog>
 ))}

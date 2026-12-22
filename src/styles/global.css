@@ -59,14 +59,13 @@ body {
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
-body::before,
 .stage::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--ink);
-  opacity: 0.045;
+  opacity: 0.05;
   pointer-events: none;
   -webkit-mask: var(--pat) 0 0/112px 112px repeat;
   mask: var(--pat) 0 0/112px 112px repeat;
@@ -82,22 +81,12 @@ a {
 h1,
 h2,
 h3,
-.menu a,
-.menu button {
+.menu a {
   font-family: var(--title);
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.05;
   margin: 0;
-}
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 .skip {
   position: absolute;
@@ -152,8 +141,7 @@ h3,
   display: grid;
   gap: 6px;
 }
-.menu a,
-.menu button {
+.menu a {
   display: block;
   font-size: 26px;
   color: #f4f2ee;
@@ -165,8 +153,7 @@ h3,
   text-align: left;
   width: 100%;
 }
-.menu a:focus-visible,
-.menu button:focus-visible {
+.menu a:focus-visible {
   outline: 2px solid var(--pink);
   outline-offset: 4px;
   border-radius: 6px;
@@ -332,7 +319,8 @@ h3,
   justify-content: center;
   gap: 14px;
   overflow: hidden;
-  --cw: min(66cqw, 980px, calc((100svh - 330px) * 16/9));
+  /* card width: whatever fits the space the text and buttons leave free */
+  --cw: min(40vw, 860px);
   --bg: #17151c;
   --ink: #f4f2ee;
   --soft: #c9c4cf;
@@ -343,10 +331,6 @@ h3,
   background: var(--bg);
   background: color-mix(in oklab, var(--g) var(--mix), var(--bg));
   transition: background-color 200ms linear;
-}
-.stage::before {
-  position: absolute;
-  opacity: 0.05;
 }
 .stage-head {
   padding: 0 max(4vw, 16px);
@@ -364,7 +348,6 @@ h3,
 }
 .flow {
   position: relative;
-  height: calc(min(40vw, 860px) * 9 / 16 + 48px);
   height: calc(var(--cw) * 9 / 16 + 48px);
   touch-action: pan-y;
   outline: none;
@@ -378,7 +361,6 @@ h3,
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(36vw, 780px);
   width: calc(var(--cw) * 0.9);
   aspect-ratio: 16/9;
   transform: translate(-50%, -44%);
@@ -393,7 +375,6 @@ h3,
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(40vw, 860px);
   width: var(--cw);
   aspect-ratio: 16/9;
   margin: 0;
@@ -479,18 +460,6 @@ h3,
   color: #141218;
   margin-bottom: 8px;
 }
-.note {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  background: #141218;
-  color: #f4f2ee;
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  max-width: calc(100% - 24px);
-  z-index: 1;
-}
 .side-nav {
   position: absolute;
   top: 50%;
@@ -563,7 +532,7 @@ h3,
   border: 0;
   cursor: pointer;
   color: var(--ink);
-  opacity: 0.35;
+  opacity: 0.45;
   padding: 0;
   touch-action: manipulation;
 }
@@ -595,7 +564,54 @@ h3,
   display: none;
 }
 
+/* The carousel takes the height left over, so the first screen shows the game and its buttons together. */
+@supports (container-type: size) {
+  .flow {
+    container-type: size;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 170px;
+    max-height: calc(min(66cqw, 980px) * 9 / 16 + 48px);
+    --cw: min(66cqw, 980px, calc((100cqh - 32px) * 16 / 9));
+  }
+}
+@media (max-height: 760px) {
+  .stage {
+    padding: 18px 0 20px;
+    gap: 8px;
+  }
+  .stage-head h1 {
+    margin-top: 2px;
+  }
+  .info {
+    gap: 8px;
+  }
+  .info p {
+    max-width: 100ch;
+  }
+  .stars {
+    margin-top: -8px;
+  }
+  .side {
+    padding-block: 24px;
+    gap: 24px;
+  }
+  .side .logo {
+    max-width: 150px;
+  }
+  .menu a {
+    font-size: 23px;
+    padding: 7px 0;
+  }
+}
+
 /* home sections */
+.home {
+  display: contents;
+}
+.band {
+  grid-column: 1 / -1;
+}
 .band {
   padding: clamp(40px, 5vw, 72px) max(5vw, 16px);
   scroll-margin-top: 8px;
@@ -692,14 +708,10 @@ h3,
 }
 .soc .card {
   text-decoration: none;
-  transition:
-    transform 60ms ease-out,
-    box-shadow 60ms ease-out;
-  box-shadow: 0 4px 0 var(--ink);
+  transition: border-color 120ms;
 }
-.soc .card:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 var(--ink);
+.soc .card:hover {
+  border-color: var(--pink);
 }
 .soc .card:focus-visible {
   outline: 3px solid var(--pink);
@@ -793,21 +805,31 @@ h3,
   margin: 0;
 }
 .doc .games li {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
   margin: 0;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
+.doc .games img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 10px;
+}
 .doc .games .chip {
-  margin: 0;
   background: var(--ink);
   color: var(--bg);
 }
 .doc .games b {
+  display: block;
   font-size: 18px;
+}
+.doc .games p {
+  margin: 4px 0 0;
 }
 .doc .card {
   margin-top: 12px;
@@ -951,31 +973,32 @@ legend {
   margin: 0;
 }
 
-/* language suggestion */
+/* language suggestion: shown by the <head> script when the browser prefers the other language */
 .langbar {
+  display: none;
   position: fixed;
-  left: 16px;
-  bottom: 16px;
+  right: 16px;
+  top: 16px;
   z-index: 45;
-  max-width: calc(100% - 32px);
   background: var(--bg);
   color: var(--ink);
   border: 2px solid var(--ink);
   border-radius: var(--r);
-  box-shadow: 0 4px 0 var(--ink);
-  padding: 10px 10px 10px 16px;
-  display: flex;
-  flex-wrap: wrap;
+  padding: 6px 6px 6px 16px;
   gap: 10px;
   align-items: center;
 }
-.langbar[hidden] {
-  display: none;
+.other-lang .langbar {
+  display: flex;
 }
 .langbar .btn {
   min-height: 40px;
   padding: 0 14px;
-  box-shadow: 0 3px 0 var(--ink);
+  border-width: 0;
+  box-shadow: none;
+}
+.langbar .btn:active {
+  transform: none;
 }
 .langbar .x {
   background: none;
@@ -1013,6 +1036,10 @@ legend {
     clip-path: circle(150% at 50% 50%);
   }
 }
+/* without JavaScript both languages stay on the page */
+[data-over-lang] + [data-over-lang] {
+  margin-top: 36px;
+}
 .over h1 {
   font-size: clamp(44px, 9vw, 96px);
   margin-bottom: 12px;
@@ -1043,12 +1070,17 @@ legend {
   gap: 12px;
   align-items: center;
   transform: translateY(160%);
-  transition: transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  visibility: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    visibility 0s 200ms;
   max-width: calc(100% - 32px);
   margin-bottom: env(safe-area-inset-bottom);
 }
 .toast.show {
   transform: none;
+  visibility: visible;
+  transition: transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .toast svg {
   width: 28px;
@@ -1079,7 +1111,7 @@ legend {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 499px) {
   /* logo and tools on top, menu below; once scrolled only the menu row stays stuck to the top */
   .wrap {
     display: contents;
@@ -1151,10 +1183,9 @@ legend {
   .menu li {
     flex: none;
   }
-  .menu a,
-  .menu button {
+  .menu a {
     font-size: 17px;
-    padding: 10px 0;
+    padding: 12px 0;
     white-space: nowrap;
   }
   .band {
@@ -1162,6 +1193,33 @@ legend {
   }
   .cursor {
     display: none;
+  }
+  /* in the page, above the header, so it never covers the download button */
+  .langbar {
+    position: static;
+    border-width: 0;
+    border-radius: 0;
+    padding: 4px 6px 4px 16px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .langbar .x {
+    margin-left: auto;
+    flex: none;
+  }
+  .langbar .btn {
+    flex: none;
+  }
+  .stage {
+    --head: 106px;
+  }
+  .other-lang .stage {
+    --head: 154px;
+  }
+  .flow {
+    flex: none;
+    max-height: none;
+    height: clamp(150px, calc(100svh - var(--head) - 272px), calc(66vw * 9 / 16 + 48px));
   }
   .two,
   .soc {
@@ -1177,15 +1235,22 @@ legend {
     --hd-pad: 8px;
   }
   .menu {
-    gap: 18px;
+    gap: 10px;
+    justify-content: space-between;
+    padding-right: 0;
+    -webkit-mask: none;
+    mask: none;
   }
-  .menu a,
-  .menu button {
+  .menu a {
     font-size: 15px;
   }
   .stage {
-    padding: 16px 0 22px;
-    gap: 10px;
+    --head: 96px;
+    padding: 14px 0 20px;
+    gap: 8px;
+  }
+  .other-lang .stage {
+    --head: 144px;
   }
   .stage-head .pick {
     font-size: 26px;
@@ -1222,17 +1287,22 @@ legend {
     height: 40px;
   }
   .flow {
-    height: calc(84vw * 9 / 16 + 28px);
-    height: calc(84cqw * 9 / 16 + 28px);
-  }
-  .gc,
-  .bloom {
-    width: 84vw;
-    width: 84cqw;
+    --cw: min(84cqw, calc((100cqh - 20px) * 16 / 9));
+    height: clamp(150px, calc(100svh - var(--head) - 270px), calc(84vw * 9 / 16 + 20px));
   }
   .gc {
     transform: translate(-50%, -50%) translateX(calc(var(--o, 0) * 82%)) scale(var(--s, 1));
-    -webkit-transform: translate(-50%, -50%) translateX(calc(var(--o, 0) * 82%)) scale(var(--s, 1));
+  }
+  .ga {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .ga .btn {
+    min-height: 52px;
+    padding: 0 14px;
+    font-size: 15px;
+    line-height: 1.15;
+    text-wrap: balance;
   }
   .side-nav {
     display: none;
@@ -1243,11 +1313,9 @@ legend {
   .news li {
     grid-template-columns: minmax(0, 1fr);
   }
-  .langbar {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    max-width: none;
+  .doc .games li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
   .toast {
     top: 12px;
@@ -1255,6 +1323,105 @@ legend {
     right: 12px;
     transform: translateY(-200%);
     margin: env(safe-area-inset-top) 0 0;
+  }
+}
+/* short phones: with the language suggestion on top, the tagline gives up its place to the download button */
+@media (max-width: 600px) and (max-height: 600px) {
+  .other-lang .stage-head h1 {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .menu {
+    gap: 8px;
+  }
+  .menu a {
+    font-size: clamp(12.5px, 3.9vw, 14px);
+  }
+}
+
+/* phone held sideways: one row on top, the game on the left and its text on the right */
+@media (max-height: 499px) and (min-width: 560px) {
+  .side {
+    --hd-row: 40px;
+    --hd-pad: 6px;
+    top: 0;
+    grid-template: 'logo nav tools' var(--hd-row) / auto minmax(0, 1fr) auto;
+    padding-bottom: 6px;
+    gap: 0 clamp(12px, 2.6vw, 24px);
+  }
+  .menu {
+    justify-content: center;
+    gap: clamp(10px, 2.2vw, 20px);
+    padding: 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .menu a {
+    font-size: clamp(14px, 2.05vw, 17px);
+  }
+  .stage {
+    --head: 52px;
+    display: grid;
+    grid-template: 'flow head' auto 'flow info' auto / minmax(0, 1.15fr) minmax(0, 1fr);
+    align-content: center;
+    gap: 10px 0;
+    padding: 12px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  }
+  .other-lang .stage {
+    --head: 100px;
+  }
+  .stage-head {
+    grid-area: head;
+    align-self: end;
+    padding: 0;
+  }
+  .stage-head .pick {
+    font-size: 26px;
+  }
+  .stage-head h1 {
+    font-size: 14px;
+  }
+  .flow {
+    --cw: min(94cqw, calc((100cqh - 16px) * 16 / 9));
+    grid-area: flow;
+    height: clamp(150px, calc(100svh - var(--head) - 26px), calc(52vw * 9 / 16));
+  }
+  .gc:not(.on) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .side-nav {
+    display: none;
+  }
+  .info {
+    grid-area: info;
+    align-self: start;
+    justify-items: start;
+    text-align: left;
+    padding: 0;
+    gap: 8px;
+  }
+  .info p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .stack {
+    justify-items: start;
+  }
+  .stars {
+    margin: 0 0 0 -13px;
+  }
+  .ga {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .ga .btn {
+    padding: 0 14px;
+    font-size: 15px;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 }
 @media (hover: none) {
@@ -1269,9 +1436,6 @@ legend {
   footer,
   dialog {
     display: none !important;
-  }
-  body::before {
-    display: none;
   }
   .wrap {
     display: block;
