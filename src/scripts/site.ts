@@ -1,4 +1,5 @@
 /* KeTu Playhouse: menu, game select, options, sounds and achievements. */
+import { place } from '../lib/carousel';
 
 type Prefs = { theme: '' | 'light' | 'dark'; snd: boolean; calm: boolean };
 type Achievement = 'all' | 'over';
@@ -24,7 +25,7 @@ function apply() {
   root.classList.toggle('calm', prefs.calm);
 }
 
-/* ---------- sounds: soft modern UI clicks, synthesized, off by default ---------- */
+/* ---------- sounds: soft modern UI clicks, synthesized, on unless turned off in Options ---------- */
 let ac: AudioContext | null = null;
 function ctx(): AudioContext | null {
   if (!prefs.snd) return null;
@@ -89,7 +90,7 @@ function scrollToEl(el: Element) {
   cancelAnimationFrame(anim);
   // On tablets and phones the menu row stays stuck to the top: stop just below it.
   const side = $('.side');
-  const bar = side && matchMedia('(max-width: 860px)').matches ? side.offsetHeight + (parseFloat(getComputedStyle(side).top) || 0) : 0;
+  const bar = side && matchMedia('(max-width: 860px), (max-height: 499px)').matches ? side.offsetHeight + (parseFloat(getComputedStyle(side).top) || 0) : 0;
   const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - bar), dy = y1 - y0;
   if (reduced() || Math.abs(dy) < 2) { scrollTo(0, y1); return; }
   const dur = Math.min(520, 260 + Math.abs(dy) * 0.12), t0 = performance.now();
@@ -131,10 +132,14 @@ $('#menu')?.addEventListener('mouseleave', () => point(here()));
 const sectionIds = links.map((a) => a.getAttribute('href') ?? '').filter((h) => h.startsWith('#')).map((h) => h.slice(1));
 const watched = sectionIds.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
 if (watched.length && 'IntersectionObserver' in window) {
+  // The last section may be too short to reach the reading line: at the end of the page, it is the current one.
+  const last = watched[watched.length - 1].id;
+  const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const mark = (id: string) => links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+      mark(atEnd() ? last : e.target.id);
       // Narrow phones: the menu is a strip that scrolls sideways; keep the current section in view.
       const cur = here(), strip = $('#menu');
       if (strip && cur && strip.scrollWidth > strip.clientWidth) {
@@ -144,6 +149,7 @@ if (watched.length && 'IntersectionObserver' in window) {
     });
   }, { rootMargin: '-35% 0px -60% 0px' });
   watched.forEach((el) => spy.observe(el));
+  addEventListener('scroll', () => { if (atEnd()) { mark(last); if (!$('#menu:hover')) point(here()); } }, { passive: true });
 }
 point(here());
 addEventListener('resize', () => point(here()));
@@ -161,16 +167,10 @@ if (flow && stage) {
   const seen = new Set<number>([0]);
 
   const layout = () => cards.forEach((c, j) => {
-    let o = (((j - i0) % n) + n) % n;
-    if (o > n / 2) o -= n;
-    const a = Math.abs(o);
-    c.style.setProperty('--o', String(o));
-    c.style.setProperty('--s', String(a === 0 ? 1 : a === 1 ? 0.64 : 0.5));
-    c.style.setProperty('--z', String(10 - a));
-    c.style.setProperty('--a', String(a > 1 ? 0 : 1));
-    c.style.setProperty('--dim', String(a === 0 ? 0 : 0.58));
-    c.classList.toggle('on', a === 0);
-    c.setAttribute('aria-hidden', String(a !== 0));
+    const { selected, vars } = place(j, i0, n);
+    Object.entries(vars).forEach(([k, v]) => c.style.setProperty(k, String(v)));
+    c.classList.toggle('on', selected);
+    c.setAttribute('aria-hidden', String(!selected));
   });
 
   const show = (i: number, quiet = false) => {
@@ -196,21 +196,25 @@ if (flow && stage) {
     try { sessionStorage.setItem('ketu-game', String(i0)); } catch { /* private mode */ }
   };
 
-  cards.forEach((c, j) => c.addEventListener('click', () => { if (j !== i0) show(j); }));
+  let dragged = false; // a drag ends with a click on the card under the mouse: that click must not pick a game
+  cards.forEach((c, j) => c.addEventListener('click', () => { if (!dragged && j !== i0) show(j); }));
   $('#prev')?.addEventListener('click', () => show(i0 - 1));
   $('#next')?.addEventListener('click', () => show(i0 + 1));
   stars.forEach((b, j) => { b.addEventListener('click', () => show(j)); b.addEventListener('mouseenter', tick); });
-  flow.addEventListener('keydown', (e) => {
+  // Left and right work from anywhere on the page while the game select is on screen.
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if ((e.target as Element).closest?.('dialog, input, select, textarea') || flow.getBoundingClientRect().bottom < 0) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); show(i0 + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(i0 - 1); }
   });
   let px: number | null = null, py = 0;
-  flow.addEventListener('pointerdown', (e) => { if ((e.target as Element).closest('button')) return; px = e.clientX; py = e.clientY; });
+  flow.addEventListener('pointerdown', (e) => { dragged = false; if ((e.target as Element).closest('button')) return; px = e.clientX; py = e.clientY; });
   flow.addEventListener('pointerup', (e) => {
     if (px === null) return;
     const dx = e.clientX - px, dy = e.clientY - py;
     px = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i0 + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dragged = true; show(i0 + (dx < 0 ? 1 : -1)); }
   });
   flow.addEventListener('pointercancel', () => { px = null; });
   let saved = 0;
@@ -265,43 +269,29 @@ if (opts && form && typeof opts.showModal === 'function') {
   $('#openOpts')?.setAttribute('hidden', '');
 }
 
-/* ---------- language: suggest the other version once, never redirect ---------- */
+/* ---------- language: suggest the other version once, never redirect (the <head> script decides whether to show it) ---------- */
 $$('[data-lang-link]').forEach((a) => a.addEventListener('click', () => store.set('langbar', 'off')));
-const bar = $('#langbar');
-if (bar && store.get('langbar', '') !== 'off') {
-  const want = (navigator.languages?.[0] || navigator.language || '').slice(0, 2).toLowerCase();
-  if (want === bar.dataset.lang) bar.hidden = false;
-  $('#langbarX')?.addEventListener('click', () => { bar.hidden = true; store.set('langbar', 'off'); });
-}
+$('#langbarX')?.addEventListener('click', () => { root.classList.remove('other-lang'); store.set('langbar', 'off'); });
 
 /* ---------- 404: game over with a countdown ---------- */
 // Only the 404 page has #game-over. Never select by [data-over]: the achievement toast on every page carries that attribute.
 const over = $('#game-over');
 if (over) {
-  const en = location.pathname.startsWith('/en/') || location.pathname === '/en';
-  if (en) {
-    root.lang = 'en';
-    $$('[data-en]').forEach((el) => { el.textContent = el.dataset.en ?? ''; });
-    document.title = 'Game over · KeTu Playhouse';
-  }
-  const home = en ? '/en/' : '/';
-  const cont = $<HTMLAnchorElement>('#cont');
-  const count = $('#count');
-  const ask = $('#ask');
-  if (cont) {
-    cont.href = home;
-    cont.focus();
-    cont.addEventListener('click', () => unlock('over', true));
-  }
+  const cont = over.querySelector<HTMLAnchorElement>('a.btn');
+  const count = over.querySelector('.count');
+  const ask = over.querySelector<HTMLElement>('.ask');
+  cont?.focus();
+  cont?.addEventListener('click', () => unlock('over', true));
   // Like an arcade continue screen: count down, then offer to start again. It never leaves on its own.
   let k = 10;
+  if (count) count.textContent = String(k);
   const timer = setInterval(() => {
     k--;
     if (count) count.textContent = String(k);
     if (k > 0) return;
     clearInterval(timer);
     if (ask) ask.hidden = true;
-    if (cont) cont.textContent = (en ? cont.dataset.againEn : cont.dataset.again) ?? '';
+    if (cont) cont.textContent = cont.dataset.again ?? '';
   }, 1000);
 }
 

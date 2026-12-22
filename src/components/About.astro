@@ -30,7 +30,10 @@ const es = lang === 'es';
       <h2>{es ? 'Nuestros juegos' : 'Our games'}</h2>
       <ul class="games">
         {games.map((g) => (
-          <li><span class="chip">{g.status[lang]}</span><b>{g.title[lang]}</b><span>{g.summary[lang]}</span></li>
+          <li>
+            <img src={g.image.src} alt="" width={g.image.width} height={g.image.height} loading="lazy" decoding="async" />
+            <div><span class="chip">{g.status[lang]}</span><b>{g.title[lang]}</b><p>{g.summary[lang]}</p></div>
+          </li>
         ))}
       </ul>
 
